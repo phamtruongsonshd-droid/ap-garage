@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AP Garage | BMW M và Mercedes-AMG</title>
+<meta name="description" content="AP Garage: độ xe, sửa chữa, động cơ, Green Slip, Pink Slip. Xem BMW M và Mercedes-AMG 3D: mở cửa, mở capo, đổi mâm, đổi pô, xem nội thất.">
+<meta name="theme-color" content="#d5d8da">
+<link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/logo/icon-192.png">
+<link rel="preload" href="assets/fonts/anton-vietnamese-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"./js/vendor/three.module.min.js","three/addons/":"./js/vendor/addons/"}}</script>
+</head>
+<body class="dang-nap">
+<div id="man-cho" role="status" aria-label="Đang tải garage">
+  <svg viewBox="0 0 600 90" aria-hidden="true"><path class="mo" d="M0 60H140c22 0 34-16 56-16s28 13 46 13h22l14-44 16 60 15-66 13 50h30c30 0 42-22 72-22s44 17 72 17 48-10 104 6"/><path class="chay" pathLength="1" d="M0 60H140c22 0 34-16 56-16s28 13 46 13h22l14-44 16 60 15-66 13 50h30c30 0 42-22 72-22s44 17 72 17 48-10 104 6"/></svg>
+</div>
+<canvas id="khung3d" aria-hidden="true"></canvas>
+
+<header id="dau">
+  <a class="logo" href="#nha" aria-label="AP Garage, về đầu trang"><img src="assets/logo/AP-vang.svg" alt="AP" width="40" height="38"></a>
+  <nav aria-label="Chính">
+    <a href="#nha" data-muc="nha">Trang chủ</a><a href="#xe" data-muc="xe">Xe</a><a href="#cau-hinh" data-muc="cau-hinh">Cấu hình</a><a href="#dich-vu" data-muc="dich-vu">Dịch vụ</a>
+  </nav>
+  <button id="nut-gara" type="button" aria-label="Xe đã lưu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9.5L12 4l9 5.5V21M7 21v-8h10v8M7 17h10"/></svg><b id="dem" hidden>0</b></button>
+</header>
+
+<main>
+<section id="nha" class="cao4"><div class="man" data-canh="nha">
+  <div class="lop" id="mo-dau">
+    <h1 class="hien">Chạm vào tốc độ</h1>
+    <dl id="so-lieu"></dl>
+    <p class="khau">BMW M và Mercedes-AMG,<br>dưới một mái nhà</p>
+    <a class="cuon" href="#xe"><span>Cuộn để vào garage</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></a>
+  </div>
+  <div class="lop buoc phai" id="buoc2"><h2>Đi giữa hàng cột trắng</h2><p>Cuộn tiếp để tới chỗ dàn xe đang đỗ.</p></div>
+  <div class="lop buoc trai" id="buoc3"><h2>Năm cỗ máy, một garage</h2><p>Từ M4 CSL sinh ra cho đường đua tới AMG ONE mang động cơ F1. Chọn một chiếc rồi cấu hình theo ý bạn.</p></div>
+</div></section>
+
+<section id="xe"><div class="man" data-canh="hang">
+  <div class="dau-muc"><h2 class="hien">Chọn cỗ máy của bạn</h2><p>Hai chiếc BMW M, ba chiếc Mercedes-AMG.</p></div>
+  <div id="nhan-xe"></div>
+  <p class="nhac"><span class="rong">Bấm vào xe để mở cửa, mở capo, đổi mâm và pô</span><span class="hep">Vuốt để đổi xe, bấm vào xe để cấu hình</span></p>
+</div></section>
+
+<section id="cau-hinh"><div class="man" data-canh="ve">
+  <div id="vung-keo" tabindex="0" role="img" aria-label="Xe 3D, kéo hoặc dùng phím mũi tên trái phải để xoay"></div>
+  <div id="diem" aria-hidden="true"></div>
+  <div id="chu-thich"><svg aria-hidden="true"></svg></div>
+  <aside id="bang" aria-label="Cấu hình xe">
+    <a class="lui" id="lui-xe" href="#xe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m6-6-6 6 6 6"/></svg>Tất cả xe</a>
+    <button class="lui" id="ve-ngoai" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m6-6-6 6 6 6"/></svg>Xem toàn xe</button>
+    <h2 id="ten"></h2>
+    <div id="kham-pha" role="group" aria-label="Khám phá xe">
+      <button type="button" data-k="cua" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10l6-6h8v16zM5 11h14M14.5 14.5H17"/></svg><span>Mở cửa</span></button>
+      <button type="button" data-k="mam" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 10V3M14 11.4l6.6-2.2M13.2 13.6l4.1 5.7M10.8 13.6l-4.1 5.7M10 11.4 3.4 9.2"/></svg><span>Mâm</span></button>
+      <button type="button" data-k="po" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="17" cy="12" rx="4" ry="6"/><path d="M17 6H9c-2 0-2.5 2-5 2v8c2.5 0 3 2 5 2h8"/><ellipse cx="17" cy="12" rx="1.6" ry="3"/></svg><span>Pô</span></button>
+      <button type="button" data-k="may" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9h3V6h5v3h2l2 2v2h2v5h-3l-2 2H9l-3-3H3v-6h2zM10 4h5"/></svg><span>Mở capo</span></button>
+      <button type="button" data-k="nt" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h3l1.5 9H17a2 2 0 0 1 2 2v2H9.5a2 2 0 0 1-2-1.6L6 5a2 2 0 0 1 2-2zM10 16v5m7-5v5M8 21h11"/></svg><span>Nội thất</span></button>
+      <p id="tai-ct" role="status"></p>
+    </div>
+    <div id="ngu-canh" hidden></div>
+    <div id="co-ban">
+    <div class="nhom"><p class="nh">Màu sơn <span id="ten-mau"></span></p><div id="mau" role="radiogroup" aria-label="Màu sơn"></div></div>
+    <div class="nhom"><p class="nh">Ánh sáng</p><div id="sang" role="radiogroup" aria-label="Ánh sáng"><button type="button" role="radio" data-s="studio">Studio</button><button type="button" role="radio" data-s="hoangHon">Hoàng hôn</button><button type="button" role="radio" data-s="dem">Đêm</button></div></div>
+    <dl id="thong-so"></dl>
+    </div>
+    <button id="luu" type="button"><span>Lưu vào garage</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></i></button>
+    <p class="nho">Kéo để xoay, bấm vào xe để mở.</p>
+  </aside>
+</div></section>
+
+<section id="dich-vu">
+  <div class="dv-dau"><h2>Garage phục vụ</h2><p>Từ độ xe, sửa chữa tới giấy tờ đăng kiểm và bảo hiểm bắt buộc tại NSW.</p></div>
+  <ol id="ds-dv">
+    <li><h3>Modified</h3><div><b>Độ xe theo ý bạn</b><p>Mâm, pô, ngoại thất và tinh chỉnh động cơ. Thử trước ngay trên xe 3D rồi mang cấu hình tới garage.</p></div><button type="button" data-thu="mam">Thử mâm và pô</button></li>
+    <li><h3>Repair</h3><div><b>Sửa chữa, bảo dưỡng</b><p>Kiểm tra tổng quát, phanh, giảm xóc, điện, thay dầu và phụ tùng hao mòn.</p></div></li>
+    <li><h3>Motor</h3><div><b>Động cơ</b><p>Chẩn đoán và sửa phần máy: tăng áp, làm mát, đánh lửa, rò dầu. Mở nắp capo trên xe 3D để biết từng linh kiện nằm ở đâu.</p></div><button type="button" data-thu="may">Mở khoang máy</button></li>
+    <li><h3>Green Slip</h3><div><b>Bảo hiểm bắt buộc CTP</b><p>Bảo hiểm thương tật cho người, cần có trước khi đăng ký hoặc gia hạn đăng ký xe tại NSW.</p></div></li>
+    <li><h3>Pink Slip</h3><div><b>Kiểm tra an toàn eSafety</b><p>Kiểm tra phanh, lốp, đèn, dây an toàn và thân xe để gia hạn đăng ký tại NSW.</p></div></li>
+  </ol>
+</section>
+</main>
+
+<footer>
+  <img src="assets/logo/AP-vang.svg" alt="AP" width="84" height="79" loading="lazy">
+  <div><p>AP Garage là trang giới thiệu, không phải đại lý chính hãng của BMW hay Mercedes-Benz. Tên xe và nhãn hiệu thuộc về chủ sở hữu tương ứng.</p>
+  <details><summary>Nguồn ảnh và mô hình 3D</summary><ul id="nguon"></ul><p>Mô hình đã được nén, tách cửa, capo, mâm và chỉnh vật liệu. Động cơ của M4 CSL do AP Garage dựng minh hoạ. Khoang máy GT Black Series ghép từ mô hình G 63 và M8 Competition. Khoang lái và linh kiện khoang máy M4 CSL ghép từ mô hình M8 Competition, có chỉnh hình dáng, màu và vật liệu.</p></details></div>
+</footer>
+
+<dialog id="gara" aria-labelledby="gara-ten"><div class="gara-dau"><h2 id="gara-ten">Garage của bạn</h2><button type="button" id="dong" aria-label="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><ul id="ds-gara"></ul><button type="button" id="chep">Sao chép danh sách</button></dialog>
+<noscript>Trang này cần bật JavaScript để hiển thị xe 3D.</noscript>
+<script type="module" src="js/chinh.js"></script>
+</body></html>

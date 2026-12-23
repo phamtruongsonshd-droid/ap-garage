@@ -1,0 +1,19 @@
+# AP Garage
+
+Website tĩnh, không cần build. Xem trên máy: `npx http-server ap-garage -p 8127` rồi mở http://localhost:8127 (không mở thẳng index.html được vì trình duyệt chặn nạp mô hình 3D từ file).
+
+- Sửa tên xe, thông số, màu sơn: `js/du-lieu.js`
+- Màu giao diện, cỡ chữ: đầu phần `:root` trong `css/style.css`
+- Thay xe: nén file GLB bằng `cong-cu/nen-xe.mjs`, bỏ vào `assets/models/<id>.glb`
+- Mô hình xe dùng giấy phép CC BY 4.0: phải giữ mục "Nguồn ảnh và mô hình 3D" ở chân trang.
+- Ảnh garage thật: `assets/gara/`, tách từ ảnh gốc bằng `cong-cu/tach-gara.py`. Đổi ảnh khác thì phải đo lại điểm tụ và chỗ cột ở đầu `js/canh-nha.js`.
+- Xe bản chi tiết (mở được cửa, capo): `assets/models/ct/<id>.glb`, tách từ mô hình gốc bằng `cong-cu/tach-xe.mjs`. Chỉ tải khi khách xem đúng xe đó.
+- Bản lề cửa, vị trí pô, góc nhìn, chú thích linh kiện từng xe: `js/du-lieu-ct.js`
+- Khoang lái M4 CSL ghép từ mô hình M8 bằng `cong-cu/ghep-noi-that-m4.mjs` (chạy sau `tach-xe.mjs`); màu da sửa ở bảng `MAU` trong file đó. 
+- Khoang máy M4 CSL: linh kiện quanh máy ghép từ mô hình M8 bằng `cong-cu/ghep-khoang-may-m4.mjs` (chạy sau `ghep-noi-that-m4.mjs`); động cơ S58 dựng trong `js/dong-co.js`, chú thích ở `diem` trong `js/du-lieu-ct.js`.
+- Khoang máy GT Black Series: ghép động cơ G63 và khay che M8 bằng `cong-cu/ghep-khoang-may-gt.mjs` (chạy sau `tach-xe.mjs`).
+- Màu da, nhựa, ốp trong khoang lái từng xe: mục `noi.vl` trong `js/du-lieu-ct.js`. Mặt đồng hồ và màn hình: `js/man-hinh.js`.
+- Kiểu mâm, màu mâm, loại pô: `js/do-xe.js`
+- Mô hình gốc của M4 CSL và GT Black Series không có máy, nên khoang máy hai xe này là hình minh hoạ ghép lại (xem trên). Ba xe còn lại dùng máy có sẵn trong mô hình.
+- Phần dịch vụ (Modified, Repair, Motor, Green Slip, Pink Slip): sửa chữ trong `index.html`, mục `#dich-vu`.
+- Web trên mạng: https://phamtruongsonshd-droid.github.io/ap-garage/. Sửa xong thì chạy `CAP-NHAT-AP-GARAGE.cmd` ở thư mục ngoài để đăng lại, khoảng 1 phút sau web mới đổi.
