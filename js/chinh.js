@@ -2,8 +2,7 @@ import * as THREE from 'three';
 import {XE, NGUON, ANH} from './du-lieu.js';
 import {napXe, doiMau} from './xe.js';
 import {moiTruong} from './moi-truong.js';
-import {kep, doan, giamDan, NHO, TINH} from './dung-chung.js';
-import {canhNha} from './canh-nha.js';
+import {kep, giamDan, NHO, TINH} from './dung-chung.js';
 import {canhHang} from './canh-hang.js';
 import {canhVe} from './canh-ve.js';
 import {napChiTiet} from './xe-ct.js';
@@ -19,6 +18,13 @@ $('#nguon').innerHTML = ANH.map(([t, a, u]) => `<li><a href="${u}" target="_blan
 for (const h of $$('.hien')) { let i = 0; const chu = h.textContent; h.setAttribute('aria-label', chu);
   h.innerHTML = chu.split(' ').map(t => `<span class="tu" aria-hidden="true">${[...t].map(c => `<span class="ch" style="--i:${i++}">${c}</span>`).join('')}</span>`).join(' '); }
 
+/* ---------- video trang chủ ---------- */
+{ const v = $('#phim'), b = $('#dung-phim'); let tuDung = TINH; // tuDung: người xem tự dừng, hoặc máy đặt chế độ giảm chuyển động
+  const ve = () => { b.classList.toggle('dung', v.paused); b.setAttribute('aria-label', v.paused ? 'Phát video' : 'Dừng video'); };
+  v.muted = true; v.onplay = v.onpause = ve; if (TINH) { v.autoplay = false; v.pause(); }
+  b.onclick = () => { tuDung = !v.paused; tuDung ? v.pause() : v.play().catch(() => {}); };
+  new IntersectionObserver(([e]) => { if (e.intersectionRatio < .05) v.pause(); else if (!tuDung) v.play().catch(() => {}); }, {threshold: [0, .05, .1]}).observe(v); ve(); }
+
 /* ---------- dựng 3D ---------- */
 const man = $('#man-cho');
 const baoLoi = m => { man.classList.add('hong'); man.innerHTML = `<p>${m}</p>`; };
@@ -33,14 +39,14 @@ addEventListener('resize', doCo); doCo();
 const envs = {studio: moiTruong(rd), hoangHon: moiTruong(rd, 'hoangHon'), dem: moiTruong(rd, 'dem')};
 await Promise.all(['640px Anton', '66px Anton'].map(f => document.fonts.load(f, 'AMG')));
 const ve = canhVe(envs, XE);
-const [nha, hang] = await Promise.all([canhNha(envs.studio), canhHang(envs.studio, XE.length)]).catch(e => { baoLoi('Không tải được ảnh garage. Bạn kiểm tra mạng rồi tải lại trang nhé.'); throw e; });
-const canh = {nha, hang, ve};
+const hang = await canhHang(envs.studio, XE.length).catch(e => { baoLoi('Không tải được ảnh garage. Bạn kiểm tra mạng rồi tải lại trang nhé.'); throw e; });
+const canh = {hang, ve};
 
 const xe = {}, luong = {}; const DAU = ['m4', 'gtbs', 'g63'];
 const UOC = 14e6 * .75;
 const tien = () => man.style.setProperty('--p', Math.min(.96, DAU.reduce((a, k) => a + (luong[k] || 0), 0) / UOC));
 const nap = async id => { const x = await napXe(theo[id], e => { luong[id] = e.loaded; tien(); }); xe[id] = x; const i = XE.findIndex(q => q.id == id);
-  hang.datXe(i, x); ve.datXe(id, x); const b = DAU.indexOf(id); if (b >= 0) nha.datXe(b, x); };
+  hang.datXe(i, x); ve.datXe(id, x); };
 // vẽ thử vào 1 điểm ảnh để card đồ hoạ nạp sẵn xe và ảnh, lúc cuộn tới không bị khựng
 const lamNong = c => { rd.setViewport(0, 0, 1, 1); rd.setScissor(0, 0, 1, 1); rd.render(c.s, c.cam); };
 const chuanBi = c => rd.compileAsync(c.s, c.cam).catch(() => {});
@@ -185,17 +191,17 @@ const hangHoa = cuaHang({thuXe(id, s, mau) { // gắn thử sản phẩm lên xe
   xemXe(id); const d = docDo(); if (s.loai == 'mam') { d.mam = s.thu[0]; d.mauMam = mau; } else d.po = s.thu;
   ve.c?.datMam(d.mam, d.mauMam); ve.c?.datPo(d.po); $('#cau-hinh').scrollIntoView(); if (ve.cheDo == s.loai) veNut(); else vao(s.loai); }});
 
+if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior: 'instant'});
+
 /* ---------- vòng lặp ---------- */
 const chuot = {x: 0, y: 0}, cd = {x: 0, y: 0}; addEventListener('pointermove', e => { if (e.pointerType == 'mouse') { cd.x = e.clientX / W * 2 - 1; cd.y = e.clientY / H * 2 - 1; } });
 document.documentElement.addEventListener('pointerleave', () => { cd.x = cd.y = 0; });
 const mans = $$('.man').map(el => ({el, id: el.dataset.canh, sec: el.parentElement}));
-const tienDo = sec => { const r = sec.getBoundingClientRect(); return kep(-r.top / Math.max(1, r.height - H)); };
-let pn = 0, truoc = performance.now(), chay = false, mucCu = '';
+let truoc = performance.now(), chay = false, mucCu = '';
 xemXe('gtbs'); datSang('studio'); veGara();
 function khungHinh(bay) {
   const dt = Math.min(.05, (bay - truoc) / 1000), t = bay / 1000; truoc = bay;
   chuot.x = giamDan(chuot.x, cd.x, 4, dt); chuot.y = giamDan(chuot.y, cd.y, 4, dt);
-  const a = tienDo($('#nha')); pn = TINH ? a : giamDan(pn, a, 9, dt);
   for (const x of Object.values(xe)) if (x.userData.dich) x.userData.son.color.lerp(x.userData.dich, 1 - Math.exp(-7 * dt));
   rd.setScissor(0, 0, W, innerHeight); rd.setViewport(0, 0, W, innerHeight); rd.clear();
   let giua = 'nha';
@@ -203,15 +209,11 @@ function khungHinh(bay) {
     const r = el.getBoundingClientRect(); if (r.top < innerHeight * .5) giua = sec.id;
     if (r.bottom <= 1 || r.top >= innerHeight - 1) continue;
     const y = innerHeight - r.bottom, y0 = Math.max(0, y), y1 = Math.min(innerHeight, innerHeight - r.top), c = canh[id], thay = r.top < H * .45;
-    if (thay) el.querySelector('.hien')?.classList.add('ra');
-    if (id == 'nha') c.capNhat(t, pn, W, H, chuot);
+    if (r.top < H * .8) el.querySelector('.hien')?.classList.add('ra');
     if (id == 'hang') { c.capNhat(t, dt, thay, W, H, chuot, r.top / H); const doc = W < H * 1.05; nhanXe.forEach((b, i) => { const n = c.choNhan(i, W, H), rong = Math.max(60, n.rong), hh = n.y - n.tren + 66; b.style.transform = `translate(${n.x - rong / 2}px,${n.tren}px)`; b.style.width = rong + 'px'; b.style.height = hh + 'px'; b.classList.toggle('xong', n.xong && (!doc || i == c.chon)); b.style.pointerEvents = doc && i != c.chon ? 'none' : ''; }); }
     if (id == 've') { canCT(dangXem); const doc = W < H; c.capNhat(t, dt, W, H, doc ? 0 : $('#bang').offsetWidth, doc ? $('#bang').offsetHeight : 0); veDiem(); }
     rd.setViewport(0, y, W, H); rd.setScissor(0, y0, W, y1 - y0); rd.render(c.s, c.cam);
   }
-  const mo = (s, v) => { const e = $(s); e.style.opacity = v; e.style.visibility = v < .01 ? 'hidden' : ''; };
-  mo('#cuon', 1 - doan(pn, .04, .16));
-  $('#dau').classList.toggle('an', pn > .06 && pn < .985 && giua == 'nha');
   for (const k of ['cua-hang', 'dich-vu']) if ($('#' + k).getBoundingClientRect().top < innerHeight * .5) giua = k;
   if (giua != mucCu) { mucCu = giua; $$('nav a').forEach(n => { const d = n.dataset.muc == giua; n.classList.toggle('dang', d); d ? n.setAttribute('aria-current', 'true') : n.removeAttribute('aria-current'); }); }
 }
@@ -220,6 +222,5 @@ try { await Promise.all(DAU.map(nap)); } catch (e) { baoLoi('Không tải đư�
 datMau(chonMau[dangXem] ?? 0);
 await Promise.all(Object.values(canh).map(chuanBi)); lamNong(hang); lamNong(ve); man.style.setProperty('--p', 1); await new Promise(r => setTimeout(r, TINH ? 0 : 450));
 document.body.classList.remove('dang-nap'); rd.setAnimationLoop(khungHinh);
-if (location.hash) document.querySelector(location.hash)?.scrollIntoView({behavior: 'instant'});
 for (const x of XE) if (!DAU.includes(x.id)) nap(x.id).then(async () => { await chuanBi(hang); if (dangXem == x.id) datMau(chonMau[x.id] ?? 0); }).catch(() => {});
 window.apVe = ve; window.apSanSang = () => Object.keys(xe).length == XE.length;

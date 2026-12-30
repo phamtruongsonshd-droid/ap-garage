@@ -80,16 +80,8 @@ export async function logo3D(cao = 1, day = .12, vl = vangVl) {
   return new THREE.Mesh(g, vl);
 }
 
-// Ảnh thật: nạp ảnh và chiếu lên hình khối từ đúng chỗ máy ảnh đã đứng (gốc toạ độ)
+// Nạp ảnh làm vân bề mặt
 export async function napAnh(u) { const t = await new THREE.TextureLoader().loadAsync(u); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
-export const chieuAnh = (anh, tu, f, co) => new THREE.ShaderMaterial({side: THREE.DoubleSide,
-  uniforms: {anh: {value: anh}, tu: {value: new THREE.Vector2(...tu)}, f: {value: f}, co: {value: new THREE.Vector2(...co)}},
-  vertexShader: `varying vec3 vP; void main(){ vP = (modelMatrix*vec4(position,1.)).xyz; gl_Position = projectionMatrix*viewMatrix*vec4(vP,1.); }`,
-  fragmentShader: `uniform sampler2D anh; uniform vec2 tu, co; uniform float f; varying vec3 vP;
-    void main(){ float z = max(-vP.z, .05); vec2 a = vec2(tu.x + f*vP.x/z, tu.y - f*vP.y/z)/co;
-      gl_FragColor = vec4(texture2D(anh, vec2(a.x, 1.-a.y)).rgb, 1.);
-      #include <colorspace_fragment>
-    }`});
 
 // Máy ảnh giữ đủ bề ngang khi màn hình dọc
 export function khung(cam, w, h, fov, ngangToiThieu) {

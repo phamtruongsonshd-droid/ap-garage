@@ -9,13 +9,11 @@
 <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/logo/icon-192.png">
 <link rel="preload" href="assets/fonts/anton-vietnamese-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/video/trang-chu.webp" as="image">
 <link rel="stylesheet" href="css/style.css">
 <script type="importmap">{"imports":{"three":"./js/vendor/three.module.min.js","three/addons/":"./js/vendor/addons/"}}</script>
 </head>
 <body class="dang-nap">
-<div id="man-cho" role="status" aria-label="Đang tải garage">
-  <svg viewBox="0 0 600 90" aria-hidden="true"><path class="mo" d="M0 60H140c22 0 34-16 56-16s28 13 46 13h22l14-44 16 60 15-66 13 50h30c30 0 42-22 72-22s44 17 72 17 48-10 104 6"/><path class="chay" pathLength="1" d="M0 60H140c22 0 34-16 56-16s28 13 46 13h22l14-44 16 60 15-66 13 50h30c30 0 42-22 72-22s44 17 72 17 48-10 104 6"/></svg>
-</div>
 <canvas id="khung3d" aria-hidden="true"></canvas>
 
 <header id="dau">
@@ -28,13 +26,19 @@
 </header>
 
 <main>
-<section id="nha" class="cao4"><div class="man" data-canh="nha">
+<section id="nha">
+  <video id="phim" src="assets/video/trang-chu.mp4" poster="assets/video/trang-chu.webp" autoplay muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
   <!-- Phần giới thiệu đã gỡ, nội dung mới đặt vào đây -->
   <h1 class="an-chu">AP Garage</h1>
-  <a class="cuon" id="cuon" href="#xe"><span>Cuộn để vào garage</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></a>
-</div></section>
+  <button type="button" id="dung-phim" aria-label="Dừng video"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-dung" d="M9 6v12M15 6v12"/><path class="i-chay" d="M8 5.5v13l10.5-6.5z"/></svg></button>
+  <a class="cuon" href="#xe"><span>Vào garage</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></a>
+</section>
 
-<section id="xe"><div class="man" data-canh="hang">
+<section id="xe">
+<div id="man-cho" role="status" aria-label="Đang tải garage">
+  <svg viewBox="0 0 600 90" aria-hidden="true"><path class="mo" d="M0 60H140c22 0 34-16 56-16s28 13 46 13h22l14-44 16 60 15-66 13 50h30c30 0 42-22 72-22s44 17 72 17 48-10 104 6"/><path class="chay" pathLength="1" d="M0 60H140c22 0 34-16 56-16s28 13 46 13h22l14-44 16 60 15-66 13 50h30c30 0 42-22 72-22s44 17 72 17 48-10 104 6"/></svg>
+</div>
+<div class="man" data-canh="hang">
   <div class="dau-muc"><h2 class="hien">Chọn cỗ máy của bạn</h2><p>Hai chiếc BMW M, ba chiếc Mercedes-AMG.</p></div>
   <div id="nhan-xe"></div>
   <p class="nhac"><span class="rong">Bấm vào xe để mở cửa, mở capo, đổi mâm và pô</span><span class="hep">Vuốt để đổi xe, bấm vào xe để cấu hình</span></p>

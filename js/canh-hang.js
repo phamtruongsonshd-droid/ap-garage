@@ -5,7 +5,7 @@ import {taoSan, bong, khung, napAnh, giamDan, TINH} from './dung-chung.js';
 export async function canhHang(env, soXe) {
   const s = new THREE.Scene(); s.environment = env; s.background = new THREE.Color('#e3e5e7');
   const cam = new THREE.PerspectiveCamera(24, 1, .1, 200);
-  // phông là ảnh gara thật (cùng ảnh với trang chủ), đường chân trời đặt ngang tầm máy quay
+  // phông là ảnh gara thật, đường chân trời đặt ngang tầm máy quay
   const mau = new THREE.Color(), TL = .0285, CAT = 677;
   const phong = new THREE.Mesh(new THREE.PlaneGeometry(1600 * TL, CAT * TL), new THREE.MeshBasicMaterial({toneMapped: false}));
   phong.position.set((800 - 786) * TL, CAT * TL / 2, -7); s.add(phong);

@@ -9,7 +9,8 @@ Website tĩnh, không cần build. Xem trên máy: `npx http-server ap-garage -p
 - Màu giao diện, cỡ chữ: đầu phần `:root` trong `css/style.css`
 - Thay xe: nén file GLB bằng `cong-cu/nen-xe.mjs`, bỏ vào `assets/models/<id>.glb`
 - Mô hình xe dùng giấy phép CC BY 4.0: phải giữ mục "Nguồn ảnh và mô hình 3D" ở chân trang.
-- Ảnh garage thật: `assets/gara/`, tách từ ảnh gốc bằng `cong-cu/tach-gara.py`. Đổi ảnh khác thì phải đo lại điểm tụ và chỗ cột ở đầu `js/canh-nha.js`.
+- Video trang chủ: `assets/video/trang-chu.mp4` (ngang 16:9, H.264, không tiếng), ảnh chờ `trang-chu.webp`. Đổi video thì thay hai file cùng tên.
+- Ảnh garage làm phông hàng xe: `assets/gara/phong.webp`, tách từ ảnh gốc bằng `cong-cu/tach-gara.py`.
 - Xe bản chi tiết (mở được cửa, capo): `assets/models/ct/<id>.glb`, tách từ mô hình gốc bằng `cong-cu/tach-xe.mjs`. Chỉ tải khi khách xem đúng xe đó.
 - Bản lề cửa, vị trí pô, góc nhìn, chú thích linh kiện từng xe: `js/du-lieu-ct.js`
 - Khoang lái M4 CSL ghép từ mô hình M8 bằng `cong-cu/ghep-noi-that-m4.mjs` (chạy sau `tach-xe.mjs`); màu da sửa ở bảng `MAU` trong file đó. 
