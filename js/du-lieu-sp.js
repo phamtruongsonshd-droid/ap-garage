@@ -5,7 +5,7 @@
 // thu: [kiểu, màu] của mâm hoặc số thứ tự pô trong js/do-xe.js, dùng cho nút "Thử trên xe 3D".
 // Hình: assets/phu-tung/<id>.webp, riêng mâm có hình cho từng màu: <id>-<số màu>.webp
 
-// Điền số điện thoại hoặc email của garage thì trong đơn hàng tự hiện nút gửi đơn. Để trống thì khách chỉ sao chép được đơn.
+// Điền số điện thoại hoặc email của garage thì đơn hàng và ô Đặt lịch tự hiện nút gửi, nút gọi. Để trống thì khách chỉ sao chép được.
 export const LIEN_HE = {dienThoai: '', email: ''};
 
 // den, noi: chưa có sản phẩm, thêm vào SP bên dưới với loai: 'den' hoặc 'noi' là tự hiện

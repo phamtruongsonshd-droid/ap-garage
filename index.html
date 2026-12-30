@@ -32,7 +32,7 @@
   <h1 class="an-chu">AP Garage</h1>
   <div id="danh-muc"><nav id="dm-nut" aria-label="Danh mục"></nav><div id="dm-bang" hidden></div></div>
   <button type="button" id="dung-phim" aria-label="Dừng ảnh động"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-dung" d="M9 6v12M15 6v12"/><path class="i-chay" d="M8 5.5v13l10.5-6.5z"/></svg></button>
-  <a class="cuon" href="#cau-hinh"><span>Vào garage</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></a>
+  <button type="button" class="cuon" id="nut-lich" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14v14H5zM5 10.5h14M9 3.5V8M15 3.5V8"/></svg>Đặt lịch</button>
 </section>
 
 <section id="cau-hinh">
@@ -92,10 +92,20 @@
   <div><p>AP Garage không phải đại lý chính hãng của các hãng xe trên trang này. Tên xe, logo và nhãn hiệu thuộc về chủ sở hữu tương ứng.</p>
   <details><summary>Nguồn mô hình 3D</summary><ul id="nguon"></ul><p>Mô hình đã được nén, tách cửa, capo, mâm và chỉnh vật liệu. Hình phụ tùng dựng 3D, capo lấy từ mô hình M8 Competition. Logo các hãng lấy từ car-brand-logos, dùng để nhận diện xe. Động cơ của M4 CSL do AP Garage dựng minh hoạ. Khoang máy GT Black Series ghép từ mô hình G 63 và M8 Competition. Khoang lái và linh kiện khoang máy M4 CSL ghép từ mô hình M8 Competition, có chỉnh hình dáng, màu và vật liệu.</p></details></div>
 </footer>
+<a id="goi-nhanh" href="#lich" aria-label="Liên hệ garage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.7l1.5 4.3-2 1.5a12 12 0 0 0 5.9 5.9l1.5-2 4.3 1.5v2.7a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg></a>
 
 <dialog id="gara" aria-labelledby="gara-ten"><div class="gara-dau"><h2 id="gara-ten">Garage của bạn</h2><button type="button" id="dong" aria-label="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><ul id="ds-gara"></ul><button type="button" id="chep">Sao chép danh sách</button></dialog>
 <dialog id="sp" aria-labelledby="sp-ten"><div id="sp-than"></div></dialog>
 <dialog id="xe-toi" aria-labelledby="xe-toi-ten"><form method="dialog"><div class="gara-dau"><h2 id="xe-toi-ten">Xe của bạn</h2><button type="button" class="dong" aria-label="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div id="xe-toi-o" class="o-xe"></div><div class="sp-nut"><button type="submit" class="chinh">Xem phụ tùng</button></div></form></dialog>
+<dialog id="lich" aria-labelledby="lich-ten"><div class="gara-dau"><h2 id="lich-ten">Đặt lịch</h2><button type="button" class="dong" aria-label="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <form id="lich-form" class="o-xe">
+    <label class="ca">Tên<input name="ten" required maxlength="80" autocomplete="name"></label>
+    <label class="ca">Số điện thoại<input name="sdt" type="tel" required maxlength="24" autocomplete="tel"></label>
+    <label class="ca">Email<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+    <label>Ngày hẹn<input name="ngay" type="date" required></label><label>Giờ hẹn<input name="gio" type="time" required></label>
+    <div class="sp-nut ca"><button type="submit" class="chinh">Đặt lịch</button></div>
+  </form>
+  <div id="lich-xong" hidden></div><div id="lich-goi"></div></dialog>
 <dialog id="hang" aria-labelledby="hang-ten"><div class="gara-dau"><h2 id="hang-ten">Chọn hãng xe</h2><button type="button" class="dong" aria-label="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><input id="hang-tim" type="search" placeholder="Tìm hãng, ví dụ Toyota" aria-label="Tìm hãng xe" autocomplete="off"><ul id="ds-hang"></ul></dialog>
 <dialog id="don" aria-labelledby="don-ten"><div class="gara-dau"><h2 id="don-ten">Đơn hàng</h2><button type="button" class="dong" aria-label="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><ul id="ds-don"></ul><div id="don-duoi"><p class="don-tong"><span>Tạm tính</span><b id="don-tong"></b></p><p class="nho">Đơn này chưa gửi đi và chưa thanh toán. Garage xác nhận giá, hàng và lịch lắp sau khi nhận đơn.</p><div id="don-gui"></div></div></dialog>
 <noscript>Trang này cần bật JavaScript để hiển thị xe 3D.</noscript>

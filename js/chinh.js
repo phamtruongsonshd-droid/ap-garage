@@ -9,6 +9,7 @@ import {MAM, MAU_MAM, PO, hinhMam} from './do-xe.js';
 import {CT} from './du-lieu-ct.js';
 import {cuaHang} from './cua-hang.js';
 import {danhMuc} from './danh-muc.js';
+import {datLich} from './dat-lich.js';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const theo = Object.fromEntries(XE.map(x => [x.id, x]));
@@ -173,7 +174,7 @@ $('#ds-dv').onclick = e => { const b = e.target.closest('button'); if (!b) retur
 const hangHoa = cuaHang({thuXe(id, s, mau) { // gắn thử sản phẩm lên xe 3D
   xemXe(id); const d = docDo(); if (s.loai == 'mam') { d.mam = s.thu[0]; d.mauMam = mau; } else d.po = s.thu;
   ve.c?.datMam(d.mam, d.mauMam); ve.c?.datPo(d.po); $('#cau-hinh').scrollIntoView(); if (ve.cheDo == s.loai) veNut(); else vao(s.loai); }});
-danhMuc(hangHoa);
+danhMuc(hangHoa); datLich();
 
 if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior: 'instant'});
 
@@ -194,7 +195,7 @@ function khungHinh(bay) {
     rd.setViewport(0, y, W, H); rd.setScissor(0, y0, W, y1 - y0); rd.render(ve.s, ve.cam);
   }
   for (const k of ['cua-hang', 'dich-vu']) if ($('#' + k).getBoundingClientRect().top < innerHeight * .5) giua = k;
-  if (giua != mucCu) { mucCu = giua; $$('nav a').forEach(n => { const d = n.dataset.muc == giua; n.classList.toggle('dang', d); d ? n.setAttribute('aria-current', 'true') : n.removeAttribute('aria-current'); }); }
+  if (giua != mucCu) { mucCu = document.body.dataset.muc = giua; $$('nav a').forEach(n => { const d = n.dataset.muc == giua; n.classList.toggle('dang', d); d ? n.setAttribute('aria-current', 'true') : n.removeAttribute('aria-current'); }); }
 }
 rd.setAnimationLoop(khungHinh);
 window.apVe = ve;
