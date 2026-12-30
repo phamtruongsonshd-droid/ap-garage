@@ -4,6 +4,7 @@ import {LIEN_HE, DICH_VU} from './du-lieu-sp.js';
 import {docXe, chuXe, sach} from './chon-xe.js';
 
 const $ = s => document.querySelector(s), hai = n => String(n).padStart(2, '0');
+export const loiSdt = v => { const n = v.replace(/\D/g, '').length; return v && (n < 8 || n > 15 || /[^\d\s+().-]/.test(v)) ? 'Số điện thoại chưa đúng, bạn xem lại nhé.' : ''; };
 export function datLich() {
   const hop = $('#lich'), form = $('#lich-form'), xong = $('#lich-xong'), {dienThoai: t, email: m} = LIEN_HE, so = t.replace(/[^\d+]/g, '');
   $('#lich-goi').innerHTML = t || m ? `<p class="nh">Liên hệ trực tiếp</p><div class="sp-nut">${t ? `<a href="tel:${so}">Gọi ${sach(t)}</a>` : ''}${m ? `<a href="mailto:${m}">Email garage</a>` : ''}</div>` : '';
@@ -15,8 +16,8 @@ export function datLich() {
   // nút điện thoại nổi: có số thì gọi luôn, chưa có số thì mở ô Đặt lịch
   const goi = $('#goi-nhanh'); if (t) { goi.href = `tel:${so}`; goi.setAttribute('aria-label', `Gọi garage ${t}`); } else goi.onclick = e => { e.preventDefault(); $('#nut-lich').click(); };
   hop.addEventListener('click', e => { if (e.target == hop || e.target.closest('.dong')) hop.close(); });
-  const kiem = () => { oDv[0].setCustomValidity(dvChon().length ? '' : 'Bạn chọn ít nhất một dịch vụ nhé.'); const {ngay, gio, sdt} = form, so = sdt.value.replace(/\D/g, '').length;
-    sdt.setCustomValidity(sdt.value && (so < 8 || so > 15 || /[^\d\s+().-]/.test(sdt.value)) ? 'Số điện thoại chưa đúng, bạn xem lại nhé.' : '');
+  const kiem = () => { oDv[0].setCustomValidity(dvChon().length ? '' : 'Bạn chọn ít nhất một dịch vụ nhé.'); const {ngay, gio, sdt} = form;
+    sdt.setCustomValidity(loiSdt(sdt.value));
     gio.setCustomValidity(ngay.value && gio.value && new Date(`${ngay.value}T${gio.value}`) < new Date() ? 'Giờ này đã qua, bạn chọn giờ khác nhé.' : ''); };
   form.addEventListener('input', kiem); kiem();
   form.addEventListener('submit', e => { e.preventDefault(); const v = k => form[k].value.trim(), [y, th, ng] = v('ngay').split('-'), xe = docXe();

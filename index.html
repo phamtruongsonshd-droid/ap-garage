@@ -102,14 +102,29 @@
     <label class="ca">Tên<input name="ten" required maxlength="80" autocomplete="name"></label>
     <label class="ca">Số điện thoại<input name="sdt" type="tel" required maxlength="24" autocomplete="tel"></label>
     <label class="ca">Email<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
-    <fieldset class="ca" id="lich-dv"><legend>Dịch vụ <span>chọn một hoặc nhiều</span></legend><div></div></fieldset>
+    <fieldset class="ca chon" id="lich-dv"><legend>Dịch vụ <span>chọn một hoặc nhiều</span></legend><div></div></fieldset>
     <label>Ngày hẹn<input name="ngay" type="date" required></label><label>Giờ hẹn<input name="gio" type="time" required></label>
     <label class="ca">Ghi chú<textarea name="ghichu" rows="3" maxlength="500" placeholder="Ví dụ: phanh kêu khi đạp mạnh"></textarea></label>
     <div class="sp-nut ca"><button type="submit" class="chinh">Đặt lịch</button></div>
   </form>
   <div id="lich-xong" hidden></div><div id="lich-goi"></div></dialog>
 <dialog id="hang" aria-labelledby="hang-ten"><div class="gara-dau"><h2 id="hang-ten">Chọn hãng xe</h2><button type="button" class="dong" aria-label="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><input id="hang-tim" type="search" placeholder="Tìm hãng, ví dụ Toyota" aria-label="Tìm hãng xe" autocomplete="off"><ul id="ds-hang"></ul></dialog>
-<dialog id="don" aria-labelledby="don-ten"><div class="gara-dau"><h2 id="don-ten">Đơn hàng</h2><button type="button" class="dong" aria-label="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><ul id="ds-don"></ul><div id="don-duoi"><p class="don-tong"><span>Tạm tính</span><b id="don-tong"></b></p><p class="nho">Đơn này chưa gửi đi và chưa thanh toán. Garage xác nhận giá, hàng và lịch lắp sau khi nhận đơn.</p><div id="don-gui"></div></div></dialog>
+<dialog id="don" aria-labelledby="don-ten"><div class="gara-dau"><h2 id="don-ten">Đơn hàng</h2><button type="button" class="dong" aria-label="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><ul id="ds-don"></ul><div id="don-duoi"><p class="don-tong"><span>Tạm tính</span><b id="don-tong"></b></p><p class="nho">Đơn này chưa gửi đi và chưa thanh toán. Chọn cách nhận hàng và cách trả tiền ở bước sau.</p><div id="don-gui"><button type="button" class="chinh" id="nut-tra">Thanh toán</button></div></div></dialog>
+<dialog id="tra" aria-labelledby="tra-ten"><div class="gara-dau"><h2 id="tra-ten">Thanh toán</h2><button type="button" class="dong" aria-label="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <form id="tra-form" class="o-xe">
+    <fieldset class="ca chon doc"><legend>Nhận hàng</legend><div id="tra-nhan"></div><p id="tra-luu" class="nho"></p></fieldset>
+    <fieldset class="ca o-xe" id="tra-ship" hidden disabled><div class="ca chon" role="group" aria-label="Đơn vị vận chuyển"><p class="nhan">Đơn vị vận chuyển</p><div id="tra-dvc"></div></div>
+      <label class="ca">Địa chỉ<input name="dc" required maxlength="120" autocomplete="street-address" placeholder="Số nhà, tên đường"></label>
+      <label class="ca">Suburb<input name="sub" required maxlength="60" autocomplete="address-level2"></label>
+      <label>Bang<select name="bang" required autocomplete="address-level1"></select></label><label>Postcode<input name="pc" required inputmode="numeric" pattern="[0-9]{4}" maxlength="4" title="Postcode gồm 4 chữ số" autocomplete="postal-code"></label></fieldset>
+    <label class="ca">Tên<input name="ten" required maxlength="80" autocomplete="name"></label>
+    <label class="ca">Số điện thoại<input name="sdt" type="tel" required maxlength="24" autocomplete="tel"></label>
+    <label class="ca">Email<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+    <fieldset class="ca chon doc"><legend>Cách thanh toán</legend><div id="tra-cach"></div></fieldset>
+    <div class="ca" id="tra-tong"></div>
+    <div class="sp-nut ca"><button type="submit" class="chinh">Đặt hàng</button><button type="button" id="tra-ve">Về đơn hàng</button></div>
+  </form>
+  <div id="tra-xong" hidden></div></dialog>
 <noscript>Trang này cần bật JavaScript để hiển thị xe 3D.</noscript>
 <script type="module" src="js/chinh.js"></script>
 </body></html>

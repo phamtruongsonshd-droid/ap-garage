@@ -1,11 +1,12 @@
 // Mục Phụ tùng: danh sách sản phẩm, lọc theo xe và loại, xem chi tiết, đơn đặt hàng
 import {XE} from './du-lieu.js';
 import {MAU_MAM} from './do-xe.js';
-import {SP, LOAI, LIEN_HE} from './du-lieu-sp.js';
+import {SP, LOAI} from './du-lieu-sp.js';
 import {formXe, xeDu, chuXe, logoXe, xe3D, tu3D, docXe, ghiXe, sach} from './chon-xe.js';
+import {thanhToan} from './thanh-toan.js';
 
 const $ = s => document.querySelector(s), xeCo = Object.fromEntries(XE.map(x => [x.id, x])), spCo = Object.fromEntries(SP.map(s => [s.id, s]));
-const TOI_DA = 20, tien = n => n.toLocaleString('vi-VN', {style: 'currency', currency: 'AUD', currencyDisplay: 'code'}), gia = s => s.gia == null ? 'Báo giá' : tien(s.gia);
+const TOI_DA = 20, tien = n => `$${n.toLocaleString('en-AU', {minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2})} AUD`, gia = s => s.gia == null ? 'Báo giá' : tien(s.gia);
 const anh = (s, mau) => `assets/phu-tung/${s.id}${s.loai == 'mam' ? '-' + (mau || s.thu[1]) : ''}.webp`;
 const mui = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
 
@@ -38,10 +39,9 @@ export function cuaHang({thuXe}) {
     dang = {id, mau: s.loai == 'mam' ? mau || s.thu[1] : null, sl: 1};
     $('#sp-than').innerHTML = `<div class="sp-anh"><img src="${anh(s, dang.mau)}" alt="Hình dựng 3D: ${s.ten}" width="960" height="720"><small>Hình dựng 3D minh hoạ</small></div>
       <form class="sp-chu" method="dialog"><div class="sp-dau"><h2 id="sp-ten">${s.ten}</h2><button type="button" class="dong" aria-label="Đóng">${mui}</button></div>
-      <p class="sp-gia"><b>${gia(s)}</b> <span>${s.don}</span></p><p>${s.ta}</p>
+      <p class="sp-gia"><b>${gia(s)}</b> <span>${s.don}${s.tam ? ', giá tham khảo' : ''}</span></p><p>${s.ta}</p>
       <fieldset class="o"><legend>Xe của bạn</legend><div id="sp-xe" class="o-xe"></div><p id="sp-vua" class="nho"></p></fieldset>
       ${dang.mau ? `<fieldset class="o"><legend>Màu mâm <span id="sp-ten-mau"></span></legend><div class="mau-mam">${MAU_MAM.map((m, i) => m.hex ? `<button type="button" data-mau="${i}" aria-label="${m.ten}" title="${m.ten}" style="--m:${m.hex}"></button>` : '').join('')}</div></fieldset>` : ''}
-      <label class="lap"><input type="checkbox" id="sp-lap" checked> Lắp tại garage</label>
       <div class="sp-nut"><button type="submit" class="chinh"${s.het ? ' disabled' : ''}>${s.het ? 'Tạm hết hàng' : 'Thêm vào đơn'}</button>${s.thu ? '<button type="button" id="sp-thu">Thử trên xe 3D</button>' : ''}</div>
       <h3>Lưu ý trước khi lắp</h3><ul>${[...s.luu, ...(s.loai == 'phanh' ? [] : ['Đồ độ cần phù hợp quy định của NSW để xe qua kiểm định.'])].map(l => `<li>${l}</li>`).join('')}</ul></form>`;
     oXe = formXe($('#sp-xe'), cx, veVua); veVua(oXe.lay()); veMau(); if (!hopSp.open) hopSp.showModal(); hopSp.scrollTop = 0;
@@ -54,7 +54,7 @@ export function cuaHang({thuXe}) {
     if (b.dataset.mau) { dang.mau = +b.dataset.mau; veMau(); }
     if (b.id == 'sp-thu') { hopSp.close(); thuXe(xeThu(oXe.lay()), spCo[dang.id], dang.mau); } });
   const nhoXe = v => { toi = v; ghiXe(v); ve(); };
-  hopSp.addEventListener('submit', e => { e.preventDefault(); if (!oXe.kiem()) return; const v = oXe.lay(); nhoXe(v); them({id: dang.id, xe: chuXe(v), mau: dang.mau, lap: $('#sp-lap').checked}); hopSp.close(); moDon(); });
+  hopSp.addEventListener('submit', e => { e.preventDefault(); if (!oXe.kiem()) return; const v = oXe.lay(); nhoXe(v); them({id: dang.id, xe: chuXe(v), mau: dang.mau}); hopSp.close(); moDon(); });
 
   /* ---------- xe của khách ---------- */
   function chonTheoXe() { oToi = formXe($('#xe-toi-o'), toi); hopXe.showModal(); }
@@ -62,22 +62,21 @@ export function cuaHang({thuXe}) {
   hopXe.addEventListener('submit', e => { e.preventDefault(); if (!oToi.kiem()) return; xe = 'toi'; loai = ''; nhoXe(oToi.lay()); hopXe.close(); toiHang(); });
 
   /* ---------- đơn đặt hàng ---------- */
-  function them(d) { const c = don.find(q => ['id', 'xe', 'mau', 'lap'].every(k => q[k] == d[k])); if (c) c.sl = Math.min(TOI_DA, c.sl + 1); else don.push({...d, sl: 1}); ghi(); }
+  function them(d) { const c = don.find(q => ['id', 'xe', 'mau'].every(k => q[k] == d[k])); if (c) c.sl = Math.min(TOI_DA, c.sl + 1); else don.push({...d, sl: 1}); ghi(); }
   function ghi() { try { localStorage.apDon = JSON.stringify(don); } catch {} veDon(); }
-  const phu = d => [d.xe, d.mau ? 'màu ' + MAU_MAM[d.mau].ten.toLowerCase() : '', d.lap ? 'lắp tại garage' : 'chỉ mua hàng'].filter(Boolean).join(', ');
+  const phu = d => [d.xe, d.mau ? 'màu ' + MAU_MAM[d.mau].ten.toLowerCase() : ''].filter(Boolean).join(', ');
   const tong = () => { const co = don.filter(d => spCo[d.id].gia != null), t = co.reduce((a, d) => a + spCo[d.id].gia * d.sl, 0); return !co.length ? 'Garage báo giá' : tien(t) + (co.length < don.length ? ' + phần báo giá' : ''); };
-  const chu = () => ['Đơn phụ tùng AP Garage', ...don.map((d, i) => `${i + 1}. ${spCo[d.id].ten} (${spCo[d.id].don}) x${d.sl}, ${phu(d)}, ${gia(spCo[d.id])}`), `Tạm tính: ${tong()}`].join('\n');
+  const moTra = thanhToan({tien, veDon: () => moDon(), layDon: () => ({chuTong: tong(), tong: don.some(d => spCo[d.id].gia == null || spCo[d.id].tam) ? null : don.reduce((a, d) => a + spCo[d.id].gia * d.sl, 0),
+    dong: don.map((d, i) => { const s = spCo[d.id]; return `${i + 1}. ${s.ten} (${s.don}) x${d.sl}, ${phu(d)}, ${s.gia == null ? 'Báo giá' : tien(s.gia * d.sl) + (s.tam ? ' (giá tham khảo)' : '')}`; })})});
   function veDon() {
     const n = don.reduce((a, d) => a + d.sl, 0); $('#dem-don').hidden = !n; $('#dem-don').textContent = n; $('#nut-don').setAttribute('aria-label', n ? `Đơn hàng, ${n} món` : 'Đơn hàng');
     $('#ds-don').innerHTML = don.map((d, i) => { const s = spCo[d.id]; return `<li><img src="${anh(s, d.mau)}" alt="" width="96" height="72"><div><b>${s.ten}</b><small>${sach(phu(d))}</small><div class="sl"><button type="button" data-i="${i}" data-d="-1" aria-label="Bớt ${s.ten}">−</button><span>${d.sl}</span><button type="button" data-i="${i}" data-d="1" aria-label="Thêm ${s.ten}"${d.sl >= TOI_DA ? ' disabled' : ''}>+</button><em>${s.gia == null ? 'Báo giá' : tien(s.gia * d.sl)}</em></div></div></li>`; }).join('') || '<li class="trong">Đơn đang trống. Chọn sản phẩm trong mục Phụ tùng rồi bấm “Thêm vào đơn”.</li>';
     $('#don-duoi').hidden = !don.length; if (!don.length) return;
     $('#don-tong').textContent = tong();
-    const {dienThoai: t, email: m} = LIEN_HE;
-    $('#don-gui').innerHTML = (m ? `<a class="chinh" href="mailto:${m}?subject=${encodeURIComponent('Đơn phụ tùng AP Garage')}&body=${encodeURIComponent(chu())}">Gửi đơn qua email</a>` : '') + (t ? `<a class="chinh" href="tel:${t.replace(/[^\d+]/g, '')}">Gọi ${t}</a>` : '') + `<button type="button" id="chep-don"${m || t ? '' : ' class="chinh"'}>Sao chép đơn</button>`;
   }
   hopDon.addEventListener('click', async e => { const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.d) { const {i, d} = b.dataset, q = don[+i]; q.sl += +d; const con = q.sl > 0; if (!con) don.splice(+i, 1); ghi(); (con && $(`#ds-don [data-i="${i}"][data-d="${d}"]:not(:disabled)`) || hopDon.querySelector('.dong')).focus(); }
-    if (b.id == 'chep-don') { let ok = true; try { await navigator.clipboard.writeText(chu()); } catch { ok = false; } b.textContent = ok ? 'Đã sao chép' : 'Trình duyệt chặn sao chép'; setTimeout(() => { b.textContent = 'Sao chép đơn'; }, 1800); } });
+    if (b.id == 'nut-tra') { hopDon.close(); moTra(); } });
   const moDon = () => { if (!hopDon.open) hopDon.showModal(); };
   $('#nut-don').onclick = moDon;
 

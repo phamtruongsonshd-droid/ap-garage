@@ -7,6 +7,7 @@ Website tĩnh, không cần build. Xem trên máy: `npx http-server ap-garage -p
 - Danh sách hãng, dòng, mã, năm và màu xe khách chọn: `js/du-lieu-hang.js`. Thêm hãng thì dựng lại tấm logo `assets/logo/hang.webp` bằng `cong-cu/tao-logo-hang.mjs`.
 - Thanh danh mục trang chủ và mục Lắp đặt & dịch vụ: `LOAI` và `DICH_VU` trong `js/du-lieu-sp.js`.
 - Ô Đặt lịch trang chủ: `js/dat-lich.js`, gửi tới số điện thoại và email trong `LIEN_HE` (`js/du-lieu-sp.js`).
+- Ô Thanh toán: `js/thanh-toan.js`. Liên kết trả thẻ, ảnh mã QR, danh sách hãng vận chuyển và phí: `THANH_TOAN`, `VAN_CHUYEN` trong `js/du-lieu-sp.js`. Không đặt ô nhập số thẻ trên web.
 - Hình sản phẩm: `assets/phu-tung/<id>.webp`, chụp từ mô hình 3D bằng `cong-cu/chup-san-pham.mjs`. Có ảnh thật thì thay file cùng tên (tỉ lệ 4:3).
 - Phần giới thiệu trang chủ đang bỏ trống: đặt nội dung mới vào chỗ ghi chú trong mục `#nha` của `index.html`.
 - Màu giao diện, cỡ chữ: đầu phần `:root` trong `css/style.css`
