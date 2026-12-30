@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AP Garage | BMW M và Mercedes-AMG</title>
-<meta name="description" content="AP Garage: độ xe, sửa chữa, động cơ, Green Slip, Pink Slip. Xem BMW M và Mercedes-AMG 3D: mở cửa, mở capo, đổi mâm, đổi pô, xem nội thất.">
+<meta name="description" content="AP Garage: độ xe, sửa chữa, động cơ, Green Slip, Pink Slip. Xem BMW M và Mercedes-AMG 3D: mở cửa, mở capo, đổi mâm, đổi pô, xem nội thất, đặt phụ tùng.">
 <meta name="theme-color" content="#d5d8da">
 <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/logo/icon-192.png">
@@ -21,21 +21,17 @@
 <header id="dau">
   <a class="logo" href="#nha" aria-label="AP Garage, về đầu trang"><img src="assets/logo/AP-vang.svg" alt="AP" width="40" height="38"></a>
   <nav aria-label="Chính">
-    <a href="#nha" data-muc="nha">Trang chủ</a><a href="#xe" data-muc="xe">Xe</a><a href="#cau-hinh" data-muc="cau-hinh">Cấu hình</a><a href="#dich-vu" data-muc="dich-vu">Dịch vụ</a>
+    <a href="#nha" data-muc="nha">Trang chủ</a><a href="#xe" data-muc="xe">Xe</a><a href="#cau-hinh" data-muc="cau-hinh">Cấu hình</a><a href="#cua-hang" data-muc="cua-hang">Phụ tùng</a><a href="#dich-vu" data-muc="dich-vu">Dịch vụ</a>
   </nav>
-  <button id="nut-gara" type="button" aria-label="Xe đã lưu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9.5L12 4l9 5.5V21M7 21v-8h10v8M7 17h10"/></svg><b id="dem" hidden>0</b></button>
+  <button id="nut-don" class="nut-dau" type="button" aria-label="Đơn hàng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4zM8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5"/></svg><b id="dem-don" hidden>0</b></button>
+  <button id="nut-gara" class="nut-dau" type="button" aria-label="Xe đã lưu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9.5L12 4l9 5.5V21M7 21v-8h10v8M7 17h10"/></svg><b id="dem" hidden>0</b></button>
 </header>
 
 <main>
 <section id="nha" class="cao4"><div class="man" data-canh="nha">
-  <div class="lop" id="mo-dau">
-    <h1 class="hien">Chạm vào tốc độ</h1>
-    <dl id="so-lieu"></dl>
-    <p class="khau">BMW M và Mercedes-AMG,<br>dưới một mái nhà</p>
-    <a class="cuon" href="#xe"><span>Cuộn để vào garage</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></a>
-  </div>
-  <div class="lop buoc phai" id="buoc2"><h2>Đi giữa hàng cột trắng</h2><p>Cuộn tiếp để tới chỗ dàn xe đang đỗ.</p></div>
-  <div class="lop buoc trai" id="buoc3"><h2>Năm cỗ máy, một garage</h2><p>Từ M4 CSL sinh ra cho đường đua tới AMG ONE mang động cơ F1. Chọn một chiếc rồi cấu hình theo ý bạn.</p></div>
+  <!-- Phần giới thiệu đã gỡ, nội dung mới đặt vào đây -->
+  <h1 class="an-chu">AP Garage</h1>
+  <a class="cuon" id="cuon" href="#xe"><span>Cuộn để vào garage</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></a>
 </div></section>
 
 <section id="xe"><div class="man" data-canh="hang">
@@ -71,6 +67,13 @@
   </aside>
 </div></section>
 
+<section id="cua-hang">
+  <div class="dv-dau"><h2>Phụ tùng cho xe bạn</h2><p>Chọn xe để chỉ thấy món lắp được. Mâm và pô thử được ngay trên xe 3D trước khi đặt.</p></div>
+  <div class="loc"><div id="loc-xe" role="group" aria-label="Lọc theo xe"></div><div id="loc-loai" role="group" aria-label="Lọc theo loại"></div></div>
+  <p id="so-sp" role="status"></p>
+  <ul id="ds-sp"></ul>
+</section>
+
 <section id="dich-vu">
   <div class="dv-dau"><h2>Garage phục vụ</h2><p>Từ độ xe, sửa chữa tới giấy tờ đăng kiểm và bảo hiểm bắt buộc tại NSW.</p></div>
   <ol id="ds-dv">
@@ -85,11 +88,13 @@
 
 <footer>
   <img src="assets/logo/AP-vang.svg" alt="AP" width="84" height="79" loading="lazy">
-  <div><p>AP Garage là trang giới thiệu, không phải đại lý chính hãng của BMW hay Mercedes-Benz. Tên xe và nhãn hiệu thuộc về chủ sở hữu tương ứng.</p>
-  <details><summary>Nguồn ảnh và mô hình 3D</summary><ul id="nguon"></ul><p>Mô hình đã được nén, tách cửa, capo, mâm và chỉnh vật liệu. Động cơ của M4 CSL do AP Garage dựng minh hoạ. Khoang máy GT Black Series ghép từ mô hình G 63 và M8 Competition. Khoang lái và linh kiện khoang máy M4 CSL ghép từ mô hình M8 Competition, có chỉnh hình dáng, màu và vật liệu.</p></details></div>
+  <div><p>AP Garage không phải đại lý chính hãng của BMW hay Mercedes-Benz. Tên xe và nhãn hiệu thuộc về chủ sở hữu tương ứng.</p>
+  <details><summary>Nguồn ảnh và mô hình 3D</summary><ul id="nguon"></ul><p>Mô hình đã được nén, tách cửa, capo, mâm và chỉnh vật liệu. Hình phụ tùng dựng 3D, capo lấy từ mô hình M8 Competition. Động cơ của M4 CSL do AP Garage dựng minh hoạ. Khoang máy GT Black Series ghép từ mô hình G 63 và M8 Competition. Khoang lái và linh kiện khoang máy M4 CSL ghép từ mô hình M8 Competition, có chỉnh hình dáng, màu và vật liệu.</p></details></div>
 </footer>
 
 <dialog id="gara" aria-labelledby="gara-ten"><div class="gara-dau"><h2 id="gara-ten">Garage của bạn</h2><button type="button" id="dong" aria-label="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><ul id="ds-gara"></ul><button type="button" id="chep">Sao chép danh sách</button></dialog>
+<dialog id="sp" aria-labelledby="sp-ten"><div id="sp-than"></div></dialog>
+<dialog id="don" aria-labelledby="don-ten"><div class="gara-dau"><h2 id="don-ten">Đơn hàng</h2><button type="button" class="dong" aria-label="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><ul id="ds-don"></ul><div id="don-duoi"><p class="don-tong"><span>Tạm tính</span><b id="don-tong"></b></p><p class="nho">Đơn này chưa gửi đi và chưa thanh toán. Garage xác nhận giá, hàng và lịch lắp sau khi nhận đơn.</p><div id="don-gui"></div></div></dialog>
 <noscript>Trang này cần bật JavaScript để hiển thị xe 3D.</noscript>
 <script type="module" src="js/chinh.js"></script>
 </body></html>

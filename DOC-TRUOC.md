@@ -3,6 +3,9 @@
 Website tĩnh, không cần build. Xem trên máy: `npx http-server ap-garage -p 8127` rồi mở http://localhost:8127 (không mở thẳng index.html được vì trình duyệt chặn nạp mô hình 3D từ file).
 
 - Sửa tên xe, thông số, màu sơn: `js/du-lieu.js`
+- Sản phẩm mục Phụ tùng (tên, giá, xe lắp được, hết hàng) và số điện thoại, email nhận đơn: `js/du-lieu-sp.js`. Giá để `null` thì web ghi "Báo giá".
+- Hình sản phẩm: `assets/phu-tung/<id>.webp`, chụp từ mô hình 3D bằng `cong-cu/chup-san-pham.mjs`. Có ảnh thật thì thay file cùng tên (tỉ lệ 4:3).
+- Phần giới thiệu trang chủ đang bỏ trống: đặt nội dung mới vào chỗ ghi chú trong mục `#nha` của `index.html`.
 - Màu giao diện, cỡ chữ: đầu phần `:root` trong `css/style.css`
 - Thay xe: nén file GLB bằng `cong-cu/nen-xe.mjs`, bỏ vào `assets/models/<id>.glb`
 - Mô hình xe dùng giấy phép CC BY 4.0: phải giữ mục "Nguồn ảnh và mô hình 3D" ở chân trang.

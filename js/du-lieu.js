@@ -1,5 +1,5 @@
 // ===== SỬA THÔNG TIN XE Ở ĐÂY =====
-// ps: công suất, dùng để cộng tổng ở trang chủ. Bản lề, đầu pô, chú thích máy: js/du-lieu-ct.js
+// ps: công suất, s100: 0-100 km/h (để dành cho phần giới thiệu trang chủ). Bản lề, đầu pô, chú thích máy: js/du-lieu-ct.js
 export const XE = [
   {id: 'm4', ten: 'BMW M4 CSL', so: 'M4', ngan: 'M4 CSL', ps: 550, s100: 3.7,
    mau: [{ten: 'Xám Frozen Brooklyn', hex: '#80868c', nham: 1}, {ten: 'Trắng Alpine', hex: '#eef0f1'}, {ten: 'Đen Sapphire', hex: '#0d0f12'}, {ten: 'Xanh Isle of Man', hex: '#0c3f8f'}],

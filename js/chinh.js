@@ -9,12 +9,12 @@ import {canhVe} from './canh-ve.js';
 import {napChiTiet} from './xe-ct.js';
 import {MAM, MAU_MAM, PO, hinhMam} from './do-xe.js';
 import {CT} from './du-lieu-ct.js';
+import {cuaHang} from './cua-hang.js';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const theo = Object.fromEntries(XE.map(x => [x.id, x]));
 
 /* ---------- nội dung ---------- */
-$('#so-lieu').innerHTML = [[XE.length, 'mẫu xe'], [XE.reduce((a, x) => a + x.ps, 0).toLocaleString('vi-VN'), 'mã lực cộng lại'], [String(Math.min(...XE.map(x => x.s100))).replace('.', ',') + ' s', '0–100 nhanh nhất']].map(([a, b]) => `<div><dt>${b}</dt><dd>${a}</dd></div>`).join('');
 $('#nguon').innerHTML = ANH.map(([t, a, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${t}</a>, ảnh của ${a} trên Unsplash.</li>`).join('') + NGUON.map(([t, a, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${t}</a>, tác giả ${a}, giấy phép <a href="https://creativecommons.org/licenses/by/4.0/deed.vi" target="_blank" rel="noopener">CC BY 4.0</a>, đã nén và đổi màu sơn.</li>`).join('');
 for (const h of $$('.hien')) { let i = 0; const chu = h.textContent; h.setAttribute('aria-label', chu);
   h.innerHTML = chu.split(' ').map(t => `<span class="tu" aria-hidden="true">${[...t].map(c => `<span class="ch" style="--i:${i++}">${c}</span>`).join('')}</span>`).join(' '); }
@@ -132,12 +132,14 @@ function veNut() {
   if (k == 'po') n.innerHTML = `<p class="nh">Loại pô</p><div class="ds-po" role="radiogroup" aria-label="Loại pô">${nutChon(PO, d.po, 'po', x => `<i style="--m:${x.mau}"></i><span><b>${x.ten}</b><small>${x.ta}</small></span>`)}</div>`;
   if (k == 'may') n.innerHTML = `<p class="nh">${t.tenMay}</p>${t.veMay ? `<p class="ta">${t.veMay === true ? 'Khoang máy này là hình minh hoạ dựng lại.' : t.veMay}</p>` : ''}<ol class="ds-may">${c.diem.map((x, i) => `<li><button type="button" data-may="${i}" aria-expanded="false"><i>${i + 1}</i>${x.ten}</button><p>${x.ta}</p></li>`).join('')}</ol>`;
   if (k == 'nt') n.innerHTML = `<p class="nh">Chỗ ngồi</p><div class="ds-ghe" role="radiogroup" aria-label="Chỗ ngồi">${[['lai', 'Ghế lái'], ['phu', 'Ghế phụ'], ['sau', 'Hàng sau'], ['cua', 'Ngoài cửa']].filter(([q]) => q == 'cua' || t[q]).map(([q, x]) => `<button type="button" role="radio" data-ghe="${q}" aria-checked="${q == ve.phu}" tabindex="${q == ve.phu ? 0 : -1}">${x}</button>`).join('')}</div><p class="ta">Kéo trên màn hình để nhìn quanh khoang lái.</p>`;
+  if (k == 'mam' && d.mam || k == 'po' && d.po) n.insertAdjacentHTML('beforeend', `<button type="button" class="mua" data-mua="${k}">${k == 'mam' ? 'Đặt bộ mâm này' : 'Đặt đầu pô này'}</button>`);
   veChuThich(k == 'may' ? c.diem : []); nutLuu();
 }
 $('#kham-pha').onclick = e => { const b = e.target.closest('button'); if (b) vao(b.dataset.k); };
 $('#ve-ngoai').onclick = () => { vao(ve.cheDo); $('#kham-pha button').focus({preventScroll: true}); };
-addEventListener('keydown', e => { if (e.key == 'Escape' && !gara.open && ve.cheDo != 'ngoai') vao(ve.cheDo); });
+addEventListener('keydown', e => { if (e.key == 'Escape' && !document.querySelector('dialog[open]') && ve.cheDo != 'ngoai') vao(ve.cheDo); });
 $('#ngu-canh').onclick = e => { const b = e.target.closest('button'); if (!b || !ve.c) return; const s = b.dataset, d = docDo();
+  if (s.mua) { hangHoa.moTuXe(dangXem, s.mua, d); return; }
   if (s.mam || s.mau) { if (s.mam) d.mam = +s.mam; else d.mauMam = +s.mau; ve.c.datMam(d.mam, d.mauMam); }
   if (s.po) { d.po = +s.po; ve.c.datPo(d.po); }
   if (s.ghe) ve.xem('nt', s.ghe);
@@ -178,6 +180,11 @@ function veDiem() {
 }
 $('#ds-dv').onclick = e => { const b = e.target.closest('button'); if (!b) return; $('#cau-hinh').scrollIntoView(); if (ve.cheDo != b.dataset.thu) vao(b.dataset.thu); };
 
+/* ---------- phụ tùng ---------- */
+const hangHoa = cuaHang({thuXe(id, s, mau) { // gắn thử sản phẩm lên xe 3D
+  xemXe(id); const d = docDo(); if (s.loai == 'mam') { d.mam = s.thu[0]; d.mauMam = mau; } else d.po = s.thu;
+  ve.c?.datMam(d.mam, d.mauMam); ve.c?.datPo(d.po); $('#cau-hinh').scrollIntoView(); if (ve.cheDo == s.loai) veNut(); else vao(s.loai); }});
+
 /* ---------- vòng lặp ---------- */
 const chuot = {x: 0, y: 0}, cd = {x: 0, y: 0}; addEventListener('pointermove', e => { if (e.pointerType == 'mouse') { cd.x = e.clientX / W * 2 - 1; cd.y = e.clientY / H * 2 - 1; } });
 document.documentElement.addEventListener('pointerleave', () => { cd.x = cd.y = 0; });
@@ -203,9 +210,9 @@ function khungHinh(bay) {
     rd.setViewport(0, y, W, H); rd.setScissor(0, y0, W, y1 - y0); rd.render(c.s, c.cam);
   }
   const mo = (s, v) => { const e = $(s); e.style.opacity = v; e.style.visibility = v < .01 ? 'hidden' : ''; };
-  mo('#mo-dau', 1 - doan(pn, .04, .16)); mo('#buoc2', doan(pn, .24, .34) * (1 - doan(pn, .5, .58))); mo('#buoc3', doan(pn, .74, .86));
+  mo('#cuon', 1 - doan(pn, .04, .16));
   $('#dau').classList.toggle('an', pn > .06 && pn < .985 && giua == 'nha');
-  if ($('#dich-vu').getBoundingClientRect().top < innerHeight * .5) giua = 'dich-vu';
+  for (const k of ['cua-hang', 'dich-vu']) if ($('#' + k).getBoundingClientRect().top < innerHeight * .5) giua = k;
   if (giua != mucCu) { mucCu = giua; $$('nav a').forEach(n => { const d = n.dataset.muc == giua; n.classList.toggle('dang', d); d ? n.setAttribute('aria-current', 'true') : n.removeAttribute('aria-current'); }); }
 }
 
