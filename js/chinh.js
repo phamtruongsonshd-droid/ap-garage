@@ -18,12 +18,10 @@ $('#nguon').innerHTML = ANH.map(([t, a, u]) => `<li><a href="${u}" target="_blan
 for (const h of $$('.hien')) { let i = 0; const chu = h.textContent; h.setAttribute('aria-label', chu);
   h.innerHTML = chu.split(' ').map(t => `<span class="tu" aria-hidden="true">${[...t].map(c => `<span class="ch" style="--i:${i++}">${c}</span>`).join('')}</span>`).join(' '); }
 
-/* ---------- video trang chủ ---------- */
-{ const v = $('#phim'), b = $('#dung-phim'); let tuDung = TINH; // tuDung: người xem tự dừng, hoặc máy đặt chế độ giảm chuyển động
-  const ve = () => { b.classList.toggle('dung', v.paused); b.setAttribute('aria-label', v.paused ? 'Phát video' : 'Dừng video'); };
-  v.muted = true; v.onplay = v.onpause = ve; if (TINH) { v.autoplay = false; v.pause(); }
-  b.onclick = () => { tuDung = !v.paused; tuDung ? v.pause() : v.play().catch(() => {}); };
-  new IntersectionObserver(([e]) => { if (e.intersectionRatio < .05) v.pause(); else if (!tuDung) v.play().catch(() => {}); }, {threshold: [0, .05, .1]}).observe(v); ve(); }
+/* ---------- ảnh động trang chủ ---------- */
+{ const b = $('#dung-phim'); // dừng: ẩn GIF, để lộ ảnh tĩnh nằm dưới. Máy đặt chế độ giảm chuyển động thì dừng sẵn
+  const dat = d => { b.classList.toggle('dung', d); $('#phim').hidden = d; b.setAttribute('aria-label', d ? 'Phát ảnh động' : 'Dừng ảnh động'); };
+  b.onclick = () => dat(!$('#phim').hidden); dat(TINH); }
 
 /* ---------- dựng 3D ---------- */
 const man = $('#man-cho');

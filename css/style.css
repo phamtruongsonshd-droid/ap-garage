@@ -19,7 +19,7 @@ h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:upperca
 #khung3d{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 main,footer{position:relative;z-index:1}
 section{position:relative;height:100vh;height:100svh}
-#nha{background:#22272c;overflow:hidden}#phim{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:1px} /* bo 1px: tránh Chrome ghép lớp sai làm mất phần dưới của khung 3D */
+#nha{background:#22272c url(../assets/video/trang-chu.webp) center/cover;overflow:hidden}#phim{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:1px}#phim[hidden]{display:none} /* bo 1px: tránh Chrome ghép lớp sai làm mất phần dưới của khung 3D */
 .an-chu{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .man{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 
