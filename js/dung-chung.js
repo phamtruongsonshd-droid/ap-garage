@@ -80,9 +80,6 @@ export async function logo3D(cao = 1, day = .12, vl = vangVl) {
   return new THREE.Mesh(g, vl);
 }
 
-// Nạp ảnh làm vân bề mặt
-export async function napAnh(u) { const t = await new THREE.TextureLoader().loadAsync(u); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
-
 // Máy ảnh giữ đủ bề ngang khi màn hình dọc
 export function khung(cam, w, h, fov, ngangToiThieu) {
   cam.aspect = w / h;

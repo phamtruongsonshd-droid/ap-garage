@@ -44,9 +44,7 @@ export function canhVe(envs, ds) {
 
   const st = {
     s, cam, ct, goc: .72, dichGoc: .72, vt: 0, keo: false, get cheDo() { return cd; }, get phu() { return phu; },
-    datXe(id, x) { const g = new THREE.Group(); g.add(x.clone(), bong()); g.visible = false; ban.add(g); xe[id] = g; if (hien == id) g.visible = true; },
-    // thay xe thường bằng xe chi tiết
-    datCT(id, c) { ct[id] = c; const g = xe[id]; g.remove(g.children[0]); g.add(c.goc); },
+    datXe(id, c) { const g = new THREE.Group(); g.add(c.goc, bong()); g.visible = hien == id; ban.add(g); xe[id] = g; ct[id] = c; if (hien == id) vao = 0; },
     get c() { return ct[hien]; },
     chonXe(id) { if (hien == id) return; this.xem('ngoai'); hien = id; for (const k in xe) xe[k].visible = k == id; so.material.map = tex[id][0]; bs.material.map = tex[id][1]; so.material.needsUpdate = bs.material.needsUpdate = true; vao = 0; this.dichGoc = .72; this.goc = 1.5; this.vt = 0; },
     anhSang(k) { ht = k; s.environment = envs[k]; s.environmentIntensity = ANH_SANG[k].ei; d.rem.set(ANH_SANG[k].rem); d.san.set(ANH_SANG[k].san); d.so.set(ANH_SANG[k].so); },

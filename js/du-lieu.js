@@ -25,5 +25,3 @@ export const NGUON = [
   ['2021 Mercedes-AMG GT Black Series', 'Sandu.Motataianu', 'https://sketchfab.com/3d-models/2021-mercedes-amg-gt-black-series-678cece7a58b4127ac99a1b46add28c9'],
   ['2022 Mercedes-AMG Project ONE', 'kevin (sohyalebret)', 'https://sketchfab.com/3d-models/2022-mercedes-amg-project-one-f43c294909a84c7a9f3981111a5aa506'],
 ];
-
-export const ANH = [['Ảnh garage cột trắng', 'Claudio Schwarz', 'https://unsplash.com/photos/fAmj2spOqxc']];

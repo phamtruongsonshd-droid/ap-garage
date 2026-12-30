@@ -4,14 +4,14 @@ Website tĩnh, không cần build. Xem trên máy: `npx http-server ap-garage -p
 
 - Sửa tên xe, thông số, màu sơn: `js/du-lieu.js`
 - Sản phẩm mục Phụ tùng (tên, giá, xe lắp được, hết hàng) và số điện thoại, email nhận đơn: `js/du-lieu-sp.js`. Giá để `null` thì web ghi "Báo giá".
+- Danh sách hãng, dòng, mã, năm và màu xe khách chọn: `js/du-lieu-hang.js`. Thêm hãng thì dựng lại tấm logo `assets/logo/hang.webp` bằng `cong-cu/tao-logo-hang.mjs`.
+- Thanh danh mục trang chủ và mục Lắp đặt & dịch vụ: `LOAI` và `DICH_VU` trong `js/du-lieu-sp.js`.
 - Hình sản phẩm: `assets/phu-tung/<id>.webp`, chụp từ mô hình 3D bằng `cong-cu/chup-san-pham.mjs`. Có ảnh thật thì thay file cùng tên (tỉ lệ 4:3).
 - Phần giới thiệu trang chủ đang bỏ trống: đặt nội dung mới vào chỗ ghi chú trong mục `#nha` của `index.html`.
 - Màu giao diện, cỡ chữ: đầu phần `:root` trong `css/style.css`
-- Thay xe: nén file GLB bằng `cong-cu/nen-xe.mjs`, bỏ vào `assets/models/<id>.glb`
-- Mô hình xe dùng giấy phép CC BY 4.0: phải giữ mục "Nguồn ảnh và mô hình 3D" ở chân trang.
+- Mô hình xe dùng giấy phép CC BY 4.0: phải giữ mục "Nguồn mô hình 3D" ở chân trang.
 - Ảnh động trang chủ: `assets/video/trang-chu.gif` (máy tính), `trang-chu-nho.gif` (điện thoại), ảnh tĩnh `trang-chu.webp`. File `trang-chu.mp4` là bản gốc để dựng lại GIF, web không tải file này.
-- Ảnh garage làm phông hàng xe: `assets/gara/phong.webp`, tách từ ảnh gốc bằng `cong-cu/tach-gara.py`.
-- Xe bản chi tiết (mở được cửa, capo): `assets/models/ct/<id>.glb`, tách từ mô hình gốc bằng `cong-cu/tach-xe.mjs`. Chỉ tải khi khách xem đúng xe đó.
+- Mô hình xe: `assets/models/ct/<id>.glb`, tách từ mô hình gốc bằng `cong-cu/tach-xe.mjs`. Chỉ tải khi khách cuộn tới phần Cấu hình và xem đúng xe đó.
 - Bản lề cửa, vị trí pô, góc nhìn, chú thích linh kiện từng xe: `js/du-lieu-ct.js`
 - Khoang lái M4 CSL ghép từ mô hình M8 bằng `cong-cu/ghep-noi-that-m4.mjs` (chạy sau `tach-xe.mjs`); màu da sửa ở bảng `MAU` trong file đó. 
 - Khoang máy M4 CSL: linh kiện quanh máy ghép từ mô hình M8 bằng `cong-cu/ghep-khoang-may-m4.mjs` (chạy sau `ghep-noi-that-m4.mjs`); động cơ S58 dựng trong `js/dong-co.js`, chú thích ở `diem` trong `js/du-lieu-ct.js`.

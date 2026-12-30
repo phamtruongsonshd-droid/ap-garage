@@ -1,22 +1,20 @@
 import * as THREE from 'three';
-import {XE, NGUON, ANH} from './du-lieu.js';
-import {napXe, doiMau} from './xe.js';
+import {XE, NGUON} from './du-lieu.js';
+import {taoSon, doiMau} from './xe.js';
 import {moiTruong} from './moi-truong.js';
 import {kep, giamDan, NHO, TINH} from './dung-chung.js';
-import {canhHang} from './canh-hang.js';
 import {canhVe} from './canh-ve.js';
 import {napChiTiet} from './xe-ct.js';
 import {MAM, MAU_MAM, PO, hinhMam} from './do-xe.js';
 import {CT} from './du-lieu-ct.js';
 import {cuaHang} from './cua-hang.js';
+import {danhMuc} from './danh-muc.js';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const theo = Object.fromEntries(XE.map(x => [x.id, x]));
 
 /* ---------- nội dung ---------- */
-$('#nguon').innerHTML = ANH.map(([t, a, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${t}</a>, ảnh của ${a} trên Unsplash.</li>`).join('') + NGUON.map(([t, a, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${t}</a>, tác giả ${a}, giấy phép <a href="https://creativecommons.org/licenses/by/4.0/deed.vi" target="_blank" rel="noopener">CC BY 4.0</a>, đã nén và đổi màu sơn.</li>`).join('');
-for (const h of $$('.hien')) { let i = 0; const chu = h.textContent; h.setAttribute('aria-label', chu);
-  h.innerHTML = chu.split(' ').map(t => `<span class="tu" aria-hidden="true">${[...t].map(c => `<span class="ch" style="--i:${i++}">${c}</span>`).join('')}</span>`).join(' '); }
+$('#nguon').innerHTML = NGUON.map(([t, a, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${t}</a>, tác giả ${a}, giấy phép <a href="https://creativecommons.org/licenses/by/4.0/deed.vi" target="_blank" rel="noopener">CC BY 4.0</a>, đã nén và đổi màu sơn.</li>`).join('');
 
 /* ---------- ảnh động trang chủ ---------- */
 { const b = $('#dung-phim'); // dừng: ẩn GIF, để lộ ảnh tĩnh nằm dưới. Máy đặt chế độ giảm chuyển động thì dừng sẵn
@@ -35,28 +33,22 @@ const doCo = () => { W = innerWidth; H = $('.man').clientHeight; rd.setPixelRati
 addEventListener('resize', doCo); doCo();
 
 const envs = {studio: moiTruong(rd), hoangHon: moiTruong(rd, 'hoangHon'), dem: moiTruong(rd, 'dem')};
-await Promise.all(['640px Anton', '66px Anton'].map(f => document.fonts.load(f, 'AMG')));
+await document.fonts.load('640px Anton', 'AMG');
 const ve = canhVe(envs, XE);
-const hang = await canhHang(envs.studio, XE.length).catch(e => { baoLoi('Không tải được ảnh garage. Bạn kiểm tra mạng rồi tải lại trang nhé.'); throw e; });
-const canh = {hang, ve};
-
-const xe = {}, luong = {}; const DAU = ['m4', 'gtbs', 'g63'];
-const UOC = 14e6 * .75;
-const tien = () => man.style.setProperty('--p', Math.min(.96, DAU.reduce((a, k) => a + (luong[k] || 0), 0) / UOC));
-const nap = async id => { const x = await napXe(theo[id], e => { luong[id] = e.loaded; tien(); }); xe[id] = x; const i = XE.findIndex(q => q.id == id);
-  hang.datXe(i, x); ve.datXe(id, x); };
-// vẽ thử vào 1 điểm ảnh để card đồ hoạ nạp sẵn xe và ảnh, lúc cuộn tới không bị khựng
-const lamNong = c => { rd.setViewport(0, 0, 1, 1); rd.setScissor(0, 0, 1, 1); rd.render(c.s, c.cam); };
-const chuanBi = c => rd.compileAsync(c.s, c.cam).catch(() => {});
+const xe = {}; // id -> vật liệu sơn của xe đã tải
+// vẽ thử vào 1 điểm ảnh để card đồ hoạ nạp sẵn xe, lúc hiện ra không bị khựng
+const lamNong = () => { rd.setViewport(0, 0, 1, 1); rd.setScissor(0, 0, 1, 1); rd.render(ve.s, ve.cam); };
 
 /* ---------- phòng cấu hình ---------- */
 const chonMau = {}; let dangXem = null;
+const chonXe = $('#chon-xe select'); chonXe.innerHTML = XE.map(x => `<option value="${x.id}">${x.ten}</option>`).join('');
+chonXe.onchange = () => { xemXe(chonXe.value); const d = docDo(); ve.c?.datMam(d.mam, d.mauMam); ve.c?.datPo(d.po); };
 function xemXe(id) {
   const x = theo[id]; dangXem = id; ve.chonXe(id);
   $('#ten').textContent = x.ten;
   $('#thong-so').innerHTML = x.thongSo.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
   $('#mau').innerHTML = x.mau.map((m, i) => `<button type="button" role="radio" style="--m:${m.hex}" data-i="${i}" aria-label="${m.ten}" title="${m.ten}"></button>`).join('');
-  datMau(chonMau[id] ?? 0); nutLuu(); veNut();
+  cho = null; chonXe.value = id; baoTai(''); datMau(chonMau[id] ?? 0); nutLuu(); veNut(); if (bat) nap(id);
 }
 function datMau(i) { const m = theo[dangXem].mau[i]; chonMau[dangXem] = i; $('#ten-mau').textContent = m.ten;
   $$('#mau button').forEach((b, k) => chonNut(b, k == i)); if (xe[dangXem]) doiMau(xe[dangXem], m); nutLuu(); }
@@ -79,14 +71,6 @@ for (const s of ['#diem', '#chu-thich']) {
 }
 vk.onkeydown = e => { const d = {ArrowLeft: -.35, ArrowRight: .35}[e.key]; if (d) { ve.xoay(d, 0); e.preventDefault(); } };
 
-/* ---------- hàng xe ---------- */
-const nhanXe = XE.map((x, i) => { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = `<b>${x.ngan}</b>`; b.setAttribute('aria-label', `${x.ten}, xem và cấu hình`);
-  b.onclick = () => { if (vuot) return; hang.chon = i; xemXe(x.id); $('#cau-hinh').scrollIntoView(); };
-  b.onpointerenter = e => { if (e.pointerType == 'mouse') hang.tro = i; }; b.onfocus = () => { hang.tro = i; hang.chon = i; }; b.onpointerleave = b.onblur = () => hang.tro = -1; $('#nhan-xe').append(b); return b; });
-let vuot = false, vx = 0; const kx = $('#xe');
-kx.addEventListener('touchstart', e => { vx = e.touches[0].clientX; vuot = false; }, {passive: true});
-kx.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - vx; if (Math.abs(d) > 40) { vuot = true; hang.chon = kep(hang.chon - Math.sign(d), 0, XE.length - 1); setTimeout(() => vuot = false, 350); } }, {passive: true});
-
 /* ---------- garage đã lưu ---------- */
 let luu = []; try { luu = JSON.parse(localStorage.apGarage || '[]').filter(l => theo[l.id]?.mau[l.mau]); } catch {}
 const ghi = () => { try { localStorage.apGarage = JSON.stringify(luu); } catch {} veGara(); nutLuu(); };
@@ -106,17 +90,18 @@ $('#chep').onclick = async () => { const t = luu.map(l => `${theo[l.id].ten}, m�
 const chonDo = {}, dangTai = {}; let cho = null;
 const docDo = () => chonDo[dangXem] ??= {mam: 0, mauMam: 0, po: 0};
 const baoTai = t => $('#tai-ct').textContent = t;
-// bản chi tiết của xe chỉ tải khi người xem mở tới phòng cấu hình
-function canCT(id) {
-  if (dangTai[id] || loiTai[id] || !xe[id]) return; dangTai[id] = 1; baoTai('Đang tải bản chi tiết…');
-  napChiTiet(id, xe[id].userData.son, e => { if (id == dangXem && e.total) baoTai(`Đang tải bản chi tiết ${Math.min(99, Math.round(e.loaded / e.total * 100))}%`); }).then(async c => {
+// mỗi xe 3-5 MB nên chỉ tải khi khách xem tới đúng xe đó
+const loiTai = {}; let bat = false;
+function nap(id) {
+  if (xe[id] || dangTai[id] || loiTai[id]) return; dangTai[id] = 1; const son = taoSon(), dau = document.body.classList.contains('dang-nap'); if (!dau) baoTai('Đang tải xe…');
+  napChiTiet(id, son, e => { const p = Math.min(.96, e.loaded / (e.total || 45e5)); man.style.setProperty('--p', p); if (!dau && id == dangXem) baoTai(`Đang tải xe ${Math.round(p * 100)}%`); }).then(async c => {
     c.P.may.visible = true; await rd.compileAsync(c.goc, ve.cam, ve.s).catch(() => {}); const d = chonDo[id]; if (d) { c.datMam(d.mam, d.mauMam); c.datPo(d.po); }
-    ve.datCT(id, c); lamNong(ve); if (id == dangXem) { baoTai(''); veNut(); if (cho) { const k = cho; cho = null; vao(k); } }
-  }).catch(e => { console.error(e); if (id == dangXem) baoTai('Chưa tải được bản chi tiết. Bấm một nút bên trên để thử lại.'); dangTai[id] = 0; loiTai[id] = 1; });
+    xe[id] = son; doiMau(son, theo[id].mau[chonMau[id] ?? 0], true); ve.datXe(id, c); lamNong();
+    if (id == dangXem) { document.body.classList.remove('dang-nap'); baoTai(''); veNut(); if (cho) { const k = cho; cho = null; vao(k); } }
+  }).catch(e => { console.error(e); dangTai[id] = 0; loiTai[id] = 1; if (id != dangXem) return; if (document.body.classList.contains('dang-nap')) baoLoi('Không tải được mô hình xe. Bạn kiểm tra mạng rồi tải lại trang nhé.'); else baoTai('Chưa tải được xe. Bấm một nút bên trên để thử lại.'); });
 }
-const loiTai = {};
 function vao(k, phu) {
-  if (!ve.c) { cho = k; loiTai[dangXem] = 0; canCT(dangXem); return; }
+  if (!ve.c) { cho = k; loiTai[dangXem] = 0; bat = true; nap(dangXem); return; }
   if (k == 'cua') { if (ve.cheDo != 'ngoai') ve.xem('ngoai'); const c = ve.c; c.moHet(!c.coCua.some(t => c.dangMo(t))); veNut(); return; }
   ve.xem(ve.cheDo == k && !phu ? 'ngoai' : k, phu); veNut();
 }
@@ -130,7 +115,7 @@ function veNut() {
   const c = ve.c, k = ve.cheDo, n = $('#ngu-canh'), t = CT[dangXem]; $('#bang').dataset.che = k; $('#cau-hinh').dataset.che = k;
   const moCua = !!c?.coCua.some(q => c.dangMo(q));
   $$('#kham-pha button').forEach(b => { const q = b.dataset.k, d = q == 'cua' ? moCua && k == 'ngoai' : q == k; b.setAttribute('aria-pressed', d); if (q == 'cua') b.lastChild.textContent = moCua && k == 'ngoai' ? 'Đóng cửa' : 'Mở cửa'; if (q == 'may') b.lastChild.textContent = t.maySau ? 'Xem máy' : 'Mở capo'; });
-  const dong = k != 'ngoai'; $('#co-ban').hidden = dong; n.hidden = !dong; $('#ve-ngoai').hidden = !dong; $('#lui-xe').hidden = dong;
+  const dong = k != 'ngoai'; $('#co-ban').hidden = dong; n.hidden = !dong; $('#ve-ngoai').hidden = !dong; $('#chon-xe').hidden = dong;
   const d = docDo();
   if (k == 'mam') n.innerHTML = `<p class="nh">Kiểu mâm <span>${MAM[d.mam].ten}</span></p><div class="luoi-mam" role="radiogroup" aria-label="Kiểu mâm">${nutChon(MAM, d.mam, 'mam', (x, i) => hinhMam(i) + `<b>${x.ten}</b>`)}</div><p class="ta">${MAM[d.mam].ta}.</p><p class="nh">Màu mâm <span>${MAU_MAM[d.mauMam].ten}</span></p><div class="mau-mam" role="radiogroup" aria-label="Màu mâm">${MAU_MAM.map((x, i) => `<button type="button" role="radio" data-mau="${i}" aria-checked="${i == d.mauMam}" tabindex="${i == d.mauMam ? 0 : -1}" aria-label="${x.ten}" title="${x.ten}" style="--m:${x.hex || 'linear-gradient(135deg,#d7dadd 50%,#2a2d31 50%)'}"></button>`).join('')}</div>`;
   if (k == 'po') n.innerHTML = `<p class="nh">Loại pô</p><div class="ds-po" role="radiogroup" aria-label="Loại pô">${nutChon(PO, d.po, 'po', x => `<i style="--m:${x.mau}"></i><span><b>${x.ten}</b><small>${x.ta}</small></span>`)}</div>`;
@@ -188,37 +173,28 @@ $('#ds-dv').onclick = e => { const b = e.target.closest('button'); if (!b) retur
 const hangHoa = cuaHang({thuXe(id, s, mau) { // gắn thử sản phẩm lên xe 3D
   xemXe(id); const d = docDo(); if (s.loai == 'mam') { d.mam = s.thu[0]; d.mauMam = mau; } else d.po = s.thu;
   ve.c?.datMam(d.mam, d.mauMam); ve.c?.datPo(d.po); $('#cau-hinh').scrollIntoView(); if (ve.cheDo == s.loai) veNut(); else vao(s.loai); }});
+danhMuc(hangHoa);
 
 if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior: 'instant'});
 
 /* ---------- vòng lặp ---------- */
-const chuot = {x: 0, y: 0}, cd = {x: 0, y: 0}; addEventListener('pointermove', e => { if (e.pointerType == 'mouse') { cd.x = e.clientX / W * 2 - 1; cd.y = e.clientY / H * 2 - 1; } });
-document.documentElement.addEventListener('pointerleave', () => { cd.x = cd.y = 0; });
-const mans = $$('.man').map(el => ({el, id: el.dataset.canh, sec: el.parentElement}));
-let truoc = performance.now(), chay = false, mucCu = '';
+const vungXe = $('#cau-hinh');
+let truoc = performance.now(), tXem = 0, mucCu = '';
 xemXe('gtbs'); datSang('studio'); veGara();
 function khungHinh(bay) {
   const dt = Math.min(.05, (bay - truoc) / 1000), t = bay / 1000; truoc = bay;
-  chuot.x = giamDan(chuot.x, cd.x, 4, dt); chuot.y = giamDan(chuot.y, cd.y, 4, dt);
-  for (const x of Object.values(xe)) if (x.userData.dich) x.userData.son.color.lerp(x.userData.dich, 1 - Math.exp(-7 * dt));
-  rd.setScissor(0, 0, W, innerHeight); rd.setViewport(0, 0, W, innerHeight); rd.clear();
-  let giua = 'nha';
-  for (const {el, id, sec} of mans) {
-    const r = el.getBoundingClientRect(); if (r.top < innerHeight * .5) giua = sec.id;
-    if (r.bottom <= 1 || r.top >= innerHeight - 1) continue;
-    const y = innerHeight - r.bottom, y0 = Math.max(0, y), y1 = Math.min(innerHeight, innerHeight - r.top), c = canh[id], thay = r.top < H * .45;
-    if (r.top < H * .8) el.querySelector('.hien')?.classList.add('ra');
-    if (id == 'hang') { c.capNhat(t, dt, thay, W, H, chuot, r.top / H); const doc = W < H * 1.05; nhanXe.forEach((b, i) => { const n = c.choNhan(i, W, H), rong = Math.max(60, n.rong), hh = n.y - n.tren + 66; b.style.transform = `translate(${n.x - rong / 2}px,${n.tren}px)`; b.style.width = rong + 'px'; b.style.height = hh + 'px'; b.classList.toggle('xong', n.xong && (!doc || i == c.chon)); b.style.pointerEvents = doc && i != c.chon ? 'none' : ''; }); }
-    if (id == 've') { canCT(dangXem); const doc = W < H; c.capNhat(t, dt, W, H, doc ? 0 : $('#bang').offsetWidth, doc ? $('#bang').offsetHeight : 0); veDiem(); }
-    rd.setViewport(0, y, W, H); rd.setScissor(0, y0, W, y1 - y0); rd.render(c.s, c.cam);
+  let giua = 'nha'; const r = vungXe.getBoundingClientRect(), cao = innerHeight; if (r.top < cao * .5) giua = 'cau-hinh';
+  // cuộn lướt qua thì chưa tải, dừng lại xem mới tải
+  if (!bat) { tXem = r.bottom > cao * .3 && r.top < cao * (NHO ? .66 : .9) ? tXem + dt : 0; if (tXem > .3) { bat = true; nap(dangXem); } }
+  if (r.bottom > 1 && r.top < cao - 1 && !document.body.classList.contains('dang-nap')) {
+    for (const m of Object.values(xe)) m.color.lerp(m.userData.dich, 1 - Math.exp(-7 * dt));
+    rd.setScissor(0, 0, W, cao); rd.setViewport(0, 0, W, cao); rd.clear();
+    const y = cao - r.bottom, y0 = Math.max(0, y), y1 = Math.min(cao, cao - r.top), doc = W < H, b = $('#bang');
+    ve.capNhat(t, dt, W, H, doc ? 0 : b.offsetWidth, doc ? b.offsetHeight : 0); veDiem();
+    rd.setViewport(0, y, W, H); rd.setScissor(0, y0, W, y1 - y0); rd.render(ve.s, ve.cam);
   }
   for (const k of ['cua-hang', 'dich-vu']) if ($('#' + k).getBoundingClientRect().top < innerHeight * .5) giua = k;
   if (giua != mucCu) { mucCu = giua; $$('nav a').forEach(n => { const d = n.dataset.muc == giua; n.classList.toggle('dang', d); d ? n.setAttribute('aria-current', 'true') : n.removeAttribute('aria-current'); }); }
 }
-
-try { await Promise.all(DAU.map(nap)); } catch (e) { baoLoi('Không tải được mô hình xe. Bạn kiểm tra mạng rồi tải lại trang nhé.'); throw e; }
-datMau(chonMau[dangXem] ?? 0);
-await Promise.all(Object.values(canh).map(chuanBi)); lamNong(hang); lamNong(ve); man.style.setProperty('--p', 1); await new Promise(r => setTimeout(r, TINH ? 0 : 450));
-document.body.classList.remove('dang-nap'); rd.setAnimationLoop(khungHinh);
-for (const x of XE) if (!DAU.includes(x.id)) nap(x.id).then(async () => { await chuanBi(hang); if (dangXem == x.id) datMau(chonMau[x.id] ?? 0); }).catch(() => {});
-window.apVe = ve; window.apSanSang = () => Object.keys(xe).length == XE.length;
+rd.setAnimationLoop(khungHinh);
+window.apVe = ve;

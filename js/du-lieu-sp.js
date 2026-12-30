@@ -1,14 +1,25 @@
 // ===== SỬA SẢN PHẨM Ở ĐÂY =====
 // gia: giá AUD, ví dụ 1999 hoặc 199.9. Để null thì web ghi "Báo giá".
 // het: true nếu tạm hết hàng (vẫn hiện nhưng không thêm vào đơn được).
-// xe: mã các xe lắp được (m4, m8, g63, gtbs, one).
+// xe: mã các xe 3D chắc chắn lắp được (m4, m8, g63, gtbs, one). Xe khác vẫn đặt được, web ghi rõ garage sẽ kiểm tra độ vừa.
 // thu: [kiểu, màu] của mâm hoặc số thứ tự pô trong js/do-xe.js, dùng cho nút "Thử trên xe 3D".
 // Hình: assets/phu-tung/<id>.webp, riêng mâm có hình cho từng màu: <id>-<số màu>.webp
 
 // Điền số điện thoại hoặc email của garage thì trong đơn hàng tự hiện nút gửi đơn. Để trống thì khách chỉ sao chép được đơn.
 export const LIEN_HE = {dienThoai: '', email: ''};
 
-export const LOAI = [['mam', 'Mâm'], ['po', 'Pô'], ['phanh', 'Phanh'], ['than', 'Thân vỏ']];
+// den, noi: chưa có sản phẩm, thêm vào SP bên dưới với loai: 'den' hoặc 'noi' là tự hiện
+export const LOAI = [['den', 'Đèn xe'], ['than', 'Thân vỏ'], ['noi', 'Nội thất'], ['mam', 'Mâm'], ['po', 'Pô'], ['phanh', 'Phanh']];
+
+// Mục "Lắp đặt & dịch vụ": hiện ở thanh danh mục trang chủ và cuối phần Dịch vụ
+export const DICH_VU = [
+  {ten: 'Sơn xe', ta: 'Sơn chi tiết thân vỏ và phụ tùng theo màu xe.'},
+  {ten: 'Lắp đặt', ta: 'Lắp mâm, pô, phanh và chi tiết thân vỏ tại garage.'},
+  {ten: 'Nhận hàng tại garage', ta: 'Đặt trước rồi tới garage lấy phụ tùng.'},
+  {ten: 'Chăm sóc xe', ta: 'Rửa, đánh bóng và vệ sinh nội thất.'},
+  {ten: 'Làm lấy ngay', ta: 'Chờ tại chỗ với những món lắp nhanh, nên hẹn trước.'},
+  {ten: 'Chụp ảnh xe', ta: 'Chụp lại xe sau khi hoàn thiện.'},
+];
 
 const TAT_CA = ['m4', 'm8', 'g63', 'gtbs', 'one'];
 const LUU_MAM = ['Garage đo lại cỡ mâm, số ốc và độ lệch (offset) theo xe trước khi đặt.', 'Mâm chưa gồm lốp và cảm biến áp suất lốp.'];
