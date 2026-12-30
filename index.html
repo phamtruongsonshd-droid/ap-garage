@@ -76,11 +76,11 @@
 <section id="dich-vu">
   <div class="dv-dau"><h2>Garage phục vụ</h2><p>Từ độ xe, sửa chữa tới giấy tờ đăng kiểm và bảo hiểm bắt buộc tại NSW.</p></div>
   <ol id="ds-dv">
-    <li><h3>Modified</h3><div><b>Độ xe theo ý bạn</b><p>Mâm, pô, ngoại thất và tinh chỉnh động cơ. Thử trước ngay trên xe 3D rồi mang cấu hình tới garage.</p></div><button type="button" data-thu="mam">Thử mâm và pô</button></li>
-    <li><h3>Repair</h3><div><b>Sửa chữa, bảo dưỡng</b><p>Kiểm tra tổng quát, phanh, giảm xóc, điện, thay dầu và phụ tùng hao mòn.</p></div></li>
-    <li><h3>Motor</h3><div><b>Động cơ</b><p>Chẩn đoán và sửa phần máy: tăng áp, làm mát, đánh lửa, rò dầu. Mở nắp capo trên xe 3D để biết từng linh kiện nằm ở đâu.</p></div><button type="button" data-thu="may">Mở khoang máy</button></li>
-    <li><h3>Green Slip</h3><div><b>Bảo hiểm bắt buộc CTP</b><p>Bảo hiểm thương tật cho người, cần có trước khi đăng ký hoặc gia hạn đăng ký xe tại NSW.</p></div></li>
-    <li><h3>Pink Slip</h3><div><b>Kiểm tra an toàn eSafety</b><p>Kiểm tra phanh, lốp, đèn, dây an toàn và thân xe để gia hạn đăng ký tại NSW.</p></div></li>
+    <li data-lich="Độ xe"><h3>Modified</h3><div><b>Độ xe theo ý bạn</b><p>Mâm, pô, ngoại thất và tinh chỉnh động cơ. Thử trước ngay trên xe 3D rồi mang cấu hình tới garage.</p></div><button type="button" data-thu="mam">Thử mâm và pô</button></li>
+    <li data-lich="Sửa chữa, bảo dưỡng"><h3>Repair</h3><div><b>Sửa chữa, bảo dưỡng</b><p>Kiểm tra tổng quát, phanh, giảm xóc, điện, thay dầu và phụ tùng hao mòn.</p></div></li>
+    <li data-lich="Động cơ"><h3>Motor</h3><div><b>Động cơ</b><p>Chẩn đoán và sửa phần máy: tăng áp, làm mát, đánh lửa, rò dầu. Mở nắp capo trên xe 3D để biết từng linh kiện nằm ở đâu.</p></div><button type="button" data-thu="may">Mở khoang máy</button></li>
+    <li data-lich="Green Slip (CTP)"><h3>Green Slip</h3><div><b>Bảo hiểm bắt buộc CTP</b><p>Bảo hiểm thương tật cho người, cần có trước khi đăng ký hoặc gia hạn đăng ký xe tại NSW.</p></div></li>
+    <li data-lich="Pink Slip (eSafety)"><h3>Pink Slip</h3><div><b>Kiểm tra an toàn eSafety</b><p>Kiểm tra phanh, lốp, đèn, dây an toàn và thân xe để gia hạn đăng ký tại NSW.</p></div></li>
   </ol>
   <h3 class="lap-dau">Lắp đặt &amp; dịch vụ</h3>
   <ul id="ds-lap"></ul>
@@ -102,7 +102,9 @@
     <label class="ca">Tên<input name="ten" required maxlength="80" autocomplete="name"></label>
     <label class="ca">Số điện thoại<input name="sdt" type="tel" required maxlength="24" autocomplete="tel"></label>
     <label class="ca">Email<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+    <fieldset class="ca" id="lich-dv"><legend>Dịch vụ <span>chọn một hoặc nhiều</span></legend><div></div></fieldset>
     <label>Ngày hẹn<input name="ngay" type="date" required></label><label>Giờ hẹn<input name="gio" type="time" required></label>
+    <label class="ca">Ghi chú<textarea name="ghichu" rows="3" maxlength="500" placeholder="Ví dụ: phanh kêu khi đạp mạnh"></textarea></label>
     <div class="sp-nut ca"><button type="submit" class="chinh">Đặt lịch</button></div>
   </form>
   <div id="lich-xong" hidden></div><div id="lich-goi"></div></dialog>
