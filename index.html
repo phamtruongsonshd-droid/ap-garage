@@ -10,6 +10,7 @@
 <link rel="apple-touch-icon" href="assets/logo/icon-192.png">
 <link rel="preload" href="assets/fonts/montserrat-vietnamese-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/video/trang-chu.webp" as="image">
+<link rel="preload" href="assets/logo/AP-vang.svg" as="image">
 <link rel="stylesheet" href="css/style.css">
 <script type="importmap">{"imports":{"three":"./js/vendor/three.module.min.js","three/addons/":"./js/vendor/addons/"}}</script>
 </head>
@@ -32,7 +33,18 @@
 <main>
 <section id="nha">
   <picture><source media="(max-width: 820px)" srcset="assets/video/trang-chu-nho.gif"><img id="phim" src="assets/video/trang-chu.gif" alt="" width="640" height="360"></picture>
-  <div class="nha-giua"><img src="assets/logo/AP-vang.svg" alt="" width="180" height="170"><h1>AP Garage</h1>
+  <div class="nha-giua"><div class="logo-ve"><svg viewBox="0 0 1000 945" aria-hidden="true">
+    <!-- mỗi nét là một cạnh của logo, vẽ dần để lộ logo thật; --d: lúc bắt đầu (giây). rect: hiện trọn logo khi vẽ xong -->
+    <mask id="net-ve" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="945"><g fill="none" stroke="#fff" stroke-width="58" stroke-linecap="butt" stroke-linejoin="miter">
+      <path pathLength="1" style="--d:0.15s" d="M219.9 530 397.5 50"/>
+      <path pathLength="1" style="--d:0.3s" d="M345 87H694.26A218.7 218.7 0 0 1 694.26 524.46H335"/>
+      <path pathLength="1" style="--d:0.75s" d="M355.6 524.46 464.4 230.5"/>
+      <path pathLength="1" style="--d:1.05s" d="M459 216 594 581"/>
+      <path pathLength="1" style="--d:0.3s" d="M325 857.2H98.9L155.4 704.3C169 668 203 644.4 241.45 644.4H385"/>
+      <path pathLength="1" style="--d:0.75s" d="M284.6 857.2 370 626"/>
+      <path pathLength="1" style="--d:0.9s" d="M380 644.4H512V857.2H700.1V600"/></g>
+      <rect width="1000" height="945" fill="#fff"/></mask>
+    <image href="assets/logo/AP-vang.svg" width="1000" height="945" mask="url(#net-ve)"/></svg><i></i></div><h1>AP Garage</h1>
     <div class="nha-nut"><a class="vien-vang" href="#dich-vu">Dịch vụ</a><button type="button" class="vien-vang" id="nut-lich" data-dat aria-haspopup="dialog">Đặt lịch</button></div></div>
   <button type="button" id="dung-phim" aria-label="Dừng ảnh động"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-dung" d="M9 6v12M15 6v12"/><path class="i-chay" d="M8 5.5v13l10.5-6.5z"/></svg></button>
 </section>
