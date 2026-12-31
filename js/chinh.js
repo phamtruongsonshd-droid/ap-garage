@@ -15,11 +15,11 @@ const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAl
 const theo = Object.fromEntries(XE.map(x => [x.id, x]));
 
 /* ---------- nội dung ---------- */
-$('#nguon').innerHTML = NGUON.map(([t, a, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${t}</a>, tác giả ${a}, giấy phép <a href="https://creativecommons.org/licenses/by/4.0/deed.vi" target="_blank" rel="noopener">CC BY 4.0</a>, đã nén và đổi màu sơn.</li>`).join('');
+$('#nguon').innerHTML = NGUON.map(([t, a, u]) => `<li>${T`${`<a href="${u}" target="_blank" rel="noopener">${t}</a>`}, tác giả ${a}, giấy phép ${`<a href="https://creativecommons.org/licenses/by/4.0/deed.${TIENG}" target="_blank" rel="noopener">CC BY 4.0</a>`}, đã nén và đổi màu sơn.`}</li>`).join('');
 
 /* ---------- ảnh động trang chủ ---------- */
 { const b = $('#dung-phim'); // dừng: ẩn GIF, để lộ ảnh tĩnh nằm dưới. Máy đặt chế độ giảm chuyển động thì dừng sẵn
-  const dat = d => { b.classList.toggle('dung', d); $('#phim').hidden = d; b.setAttribute('aria-label', d ? 'Phát ảnh động' : 'Dừng ảnh động'); };
+  const dat = d => { b.classList.toggle('dung', d); $('#phim').hidden = d; b.setAttribute('aria-label', d ? T('Phát ảnh động') : T('Dừng ảnh động')); };
   b.onclick = () => dat(!$('#phim').hidden); dat(TINH); }
 
 /* ---------- dựng 3D ---------- */
@@ -27,7 +27,7 @@ const man = $('#man-cho');
 const baoLoi = m => { man.classList.add('hong'); man.innerHTML = `<p>${m}</p>`; };
 let rd;
 try { rd = new THREE.WebGLRenderer({canvas: $('#khung3d'), antialias: true, powerPreference: 'high-performance'}); }
-catch (e) { baoLoi('Trình duyệt này chưa bật đồ hoạ 3D (WebGL). Bạn hãy bật tăng tốc phần cứng hoặc mở bằng Chrome, Edge bản mới.'); throw e; }
+catch (e) { baoLoi(T('Trình duyệt này chưa bật đồ hoạ 3D (WebGL). Bạn hãy bật tăng tốc phần cứng hoặc mở bằng Chrome, Edge bản mới.')); throw e; }
 rd.toneMapping = THREE.NeutralToneMapping; rd.toneMappingExposure = 1.05; rd.setScissorTest(true); rd.setClearColor(0x000000, 0);
 let W = 0, H = 0;
 const doCo = () => { W = innerWidth; H = $('.man').clientHeight; rd.setPixelRatio(Math.min(devicePixelRatio, NHO ? 1.5 : 1.75)); rd.setSize(W, innerHeight, false); };
@@ -77,15 +77,15 @@ let luu = []; try { luu = JSON.parse(localStorage.apGarage || '[]').filter(l => 
 const ghi = () => { try { localStorage.apGarage = JSON.stringify(luu); } catch {} veGara(); nutLuu(); };
 const cauHinh = () => ({id: dangXem, mau: chonMau[dangXem], ...(chonDo[dangXem] || {mam: 0, mauMam: 0, po: 0})});
 const daCo = () => { const c = cauHinh(); return luu.some(l => Object.keys(c).every(k => (l[k] || 0) == c[k])); };
-const taDo = l => [l.mam || l.mauMam ? `mâm ${MAM[l.mam || 0]?.ten.toLowerCase()}${l.mauMam ? ' màu ' + MAU_MAM[l.mauMam]?.ten.toLowerCase() : ''}` : '', l.po ? `pô ${PO[l.po]?.ten.toLowerCase()}` : ''].filter(Boolean).map(t => ', ' + t).join('');
-function nutLuu() { $('#luu span').textContent = daCo() ? 'Đã lưu, mở garage' : 'Lưu vào garage'; }
+const taDo = l => [l.mam || l.mauMam ? l.mauMam ? T`mâm ${MAM[l.mam || 0]?.ten.toLowerCase()} màu ${MAU_MAM[l.mauMam]?.ten.toLowerCase()}` : T`mâm ${MAM[l.mam]?.ten.toLowerCase()}` : '', l.po ? T`pô ${PO[l.po]?.ten.toLowerCase()}` : ''].filter(Boolean).map(t => ', ' + t).join('');
+function nutLuu() { $('#luu span').textContent = daCo() ? T('Đã lưu, mở garage') : T('Lưu vào garage'); }
 function veGara() { $('#dem').hidden = !luu.length; $('#dem').textContent = luu.length; $('#chep').hidden = !luu.length;
-  $('#ds-gara').innerHTML = luu.length ? luu.map((l, i) => { const x = theo[l.id], m = x.mau[l.mau]; return `<li><i style="--m:${m.hex}"></i><span><b>${x.ten}</b><small>${m.ten}${taDo(l)}</small></span><button type="button" data-x="${i}" aria-label="Xem lại ${x.ten} màu ${m.ten}">Xem</button><button type="button" data-i="${i}" aria-label="Bỏ ${x.ten} màu ${m.ten}">Bỏ</button></li>`; }).join('') : '<li class="trong">Chưa có xe nào. Vào phần Xe 3D, chọn xe rồi bấm “Lưu vào garage”.</li>'; }
+  $('#ds-gara').innerHTML = luu.length ? luu.map((l, i) => { const x = theo[l.id], m = x.mau[l.mau]; return `<li><i style="--m:${m.hex}"></i><span><b>${x.ten}</b><small>${m.ten}${taDo(l)}</small></span><button type="button" data-x="${i}" aria-label="${T`Xem lại ${x.ten} màu ${m.ten}`}">${T('Xem')}</button><button type="button" data-i="${i}" aria-label="${T`Bỏ ${x.ten} màu ${m.ten}`}">${T('Bỏ')}</button></li>`; }).join('') : `<li class="trong">${T('Chưa có xe nào. Vào phần Xe 3D, chọn xe rồi bấm “Lưu vào garage”.')}</li>`; }
 $('#luu').onclick = () => { if (!daCo()) { luu.push(cauHinh()); ghi(); } gara.showModal(); };
 const gara = $('#gara'); $('#nut-gara').onclick = () => gara.showModal(); $('#dong').onclick = () => gara.close(); gara.onclick = e => { if (e.target == gara) gara.close(); };
 $('#ds-gara').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.x) { moLuu(luu[+b.dataset.x]); return; } luu.splice(+b.dataset.i, 1); ghi(); };
 function moLuu(l) { gara.close(); chonMau[l.id] = l.mau; chonDo[l.id] = {mam: MAM[l.mam] ? l.mam : 0, mauMam: MAU_MAM[l.mauMam] ? l.mauMam : 0, po: PO[l.po] ? l.po : 0}; xemXe(l.id); const d = chonDo[l.id]; ve.c?.datMam(d.mam, d.mauMam); ve.c?.datPo(d.po); $('#cau-hinh').scrollIntoView(); }
-$('#chep').onclick = async () => { const t = luu.map(l => `${theo[l.id].ten}, màu ${theo[l.id].mau[l.mau].ten}${taDo(l)}`).join('\n'); let ok = true; try { await navigator.clipboard.writeText(t); } catch { ok = false; } $('#chep').textContent = ok ? 'Đã sao chép' : 'Trình duyệt chặn sao chép'; setTimeout(() => $('#chep').textContent = 'Sao chép danh sách', 1800); };
+$('#chep').onclick = async () => { const t = luu.map(l => T`${theo[l.id].ten}, màu ${theo[l.id].mau[l.mau].ten}${taDo(l)}`).join('\n'); let ok = true; try { await navigator.clipboard.writeText(t); } catch { ok = false; } $('#chep').textContent = ok ? T('Đã sao chép') : T('Trình duyệt chặn sao chép'); setTimeout(() => $('#chep').textContent = T('Sao chép danh sách'), 1800); };
 
 /* ---------- khám phá xe: cửa, mâm, pô, máy, nội thất ---------- */
 const chonDo = {}, dangTai = {}; let cho = null;
@@ -94,12 +94,12 @@ const baoTai = t => $('#tai-ct').textContent = t;
 // mỗi xe 3-5 MB nên chỉ tải khi khách xem tới đúng xe đó
 const loiTai = {}; let bat = false;
 function nap(id) {
-  if (xe[id] || dangTai[id] || loiTai[id]) return; dangTai[id] = 1; const son = taoSon(), dau = document.body.classList.contains('dang-nap'); if (!dau) baoTai('Đang tải xe…');
-  napChiTiet(id, son, e => { const p = Math.min(.96, e.loaded / (e.total || 45e5)); man.style.setProperty('--p', p); if (!dau && id == dangXem) baoTai(`Đang tải xe ${Math.round(p * 100)}%`); }).then(async c => {
+  if (xe[id] || dangTai[id] || loiTai[id]) return; dangTai[id] = 1; const son = taoSon(), dau = document.body.classList.contains('dang-nap'); if (!dau) baoTai(T('Đang tải xe…'));
+  napChiTiet(id, son, e => { const p = Math.min(.96, e.loaded / (e.total || 45e5)); man.style.setProperty('--p', p); if (!dau && id == dangXem) baoTai(T`Đang tải xe ${Math.round(p * 100)}%`); }).then(async c => {
     c.P.may.visible = true; await rd.compileAsync(c.goc, ve.cam, ve.s).catch(() => {}); const d = chonDo[id]; if (d) { c.datMam(d.mam, d.mauMam); c.datPo(d.po); }
     xe[id] = son; doiMau(son, theo[id].mau[chonMau[id] ?? 0], true); ve.datXe(id, c); lamNong();
     if (id == dangXem) { document.body.classList.remove('dang-nap'); baoTai(''); veNut(); if (cho) { const k = cho; cho = null; vao(k); } }
-  }).catch(e => { console.error(e); dangTai[id] = 0; loiTai[id] = 1; if (id != dangXem) return; if (document.body.classList.contains('dang-nap')) baoLoi('Không tải được mô hình xe. Bạn kiểm tra mạng rồi tải lại trang nhé.'); else baoTai('Chưa tải được xe. Bấm một nút bên trên để thử lại.'); });
+  }).catch(e => { console.error(e); dangTai[id] = 0; loiTai[id] = 1; if (id != dangXem) return; if (document.body.classList.contains('dang-nap')) baoLoi(T('Không tải được mô hình xe. Bạn kiểm tra mạng rồi tải lại trang nhé.')); else baoTai(T('Chưa tải được xe. Bấm một nút bên trên để thử lại.')); });
 }
 function vao(k, phu) {
   if (!ve.c) { cho = k; loiTai[dangXem] = 0; bat = true; nap(dangXem); return; }
@@ -115,14 +115,14 @@ const nutChon = (ds, dang, ten, f) => ds.map((x, i) => `<button type="button" ro
 function veNut() {
   const c = ve.c, k = ve.cheDo, n = $('#ngu-canh'), t = CT[dangXem]; $('#bang').dataset.che = k; $('#cau-hinh').dataset.che = k;
   const moCua = !!c?.coCua.some(q => c.dangMo(q));
-  $$('#kham-pha button').forEach(b => { const q = b.dataset.k, d = q == 'cua' ? moCua && k == 'ngoai' : q == k; b.setAttribute('aria-pressed', d); if (q == 'cua') b.lastChild.textContent = moCua && k == 'ngoai' ? 'Đóng cửa' : 'Mở cửa'; if (q == 'may') b.lastChild.textContent = t.maySau ? 'Xem máy' : 'Mở capo'; });
+  $$('#kham-pha button').forEach(b => { const q = b.dataset.k, d = q == 'cua' ? moCua && k == 'ngoai' : q == k; b.setAttribute('aria-pressed', d); if (q == 'cua') b.lastChild.textContent = moCua && k == 'ngoai' ? T('Đóng cửa') : T('Mở cửa'); if (q == 'may') b.lastChild.textContent = t.maySau ? T('Xem máy') : T('Mở capo'); });
   const dong = k != 'ngoai'; $('#co-ban').hidden = dong; n.hidden = !dong; $('#ve-ngoai').hidden = !dong; $('#chon-xe').hidden = dong;
   const d = docDo();
-  if (k == 'mam') n.innerHTML = `<p class="nh">Kiểu mâm <span>${MAM[d.mam].ten}</span></p><div class="luoi-mam" role="radiogroup" aria-label="Kiểu mâm">${nutChon(MAM, d.mam, 'mam', (x, i) => hinhMam(i) + `<b>${x.ten}</b>`)}</div><p class="ta">${MAM[d.mam].ta}.</p><p class="nh">Màu mâm <span>${MAU_MAM[d.mauMam].ten}</span></p><div class="mau-mam" role="radiogroup" aria-label="Màu mâm">${MAU_MAM.map((x, i) => `<button type="button" role="radio" data-mau="${i}" aria-checked="${i == d.mauMam}" tabindex="${i == d.mauMam ? 0 : -1}" aria-label="${x.ten}" title="${x.ten}" style="--m:${x.hex || 'linear-gradient(135deg,#d7dadd 50%,#2a2d31 50%)'}"></button>`).join('')}</div>`;
-  if (k == 'po') n.innerHTML = `<p class="nh">Loại pô</p><div class="ds-po" role="radiogroup" aria-label="Loại pô">${nutChon(PO, d.po, 'po', x => `<i style="--m:${x.mau}"></i><span><b>${x.ten}</b><small>${x.ta}</small></span>`)}</div>`;
-  if (k == 'may') n.innerHTML = `<p class="nh">${t.tenMay}</p>${t.veMay ? `<p class="ta">${t.veMay === true ? 'Khoang máy này là hình minh hoạ dựng lại.' : t.veMay}</p>` : ''}<ol class="ds-may">${c.diem.map((x, i) => `<li><button type="button" data-may="${i}" aria-expanded="false"><i>${i + 1}</i>${x.ten}</button><p>${x.ta}</p></li>`).join('')}</ol>`;
-  if (k == 'nt') n.innerHTML = `<p class="nh">Chỗ ngồi</p><div class="ds-ghe" role="radiogroup" aria-label="Chỗ ngồi">${[['lai', 'Ghế lái'], ['phu', 'Ghế phụ'], ['sau', 'Hàng sau'], ['cua', 'Ngoài cửa']].filter(([q]) => q == 'cua' || t[q]).map(([q, x]) => `<button type="button" role="radio" data-ghe="${q}" aria-checked="${q == ve.phu}" tabindex="${q == ve.phu ? 0 : -1}">${x}</button>`).join('')}</div><p class="ta">Kéo trên màn hình để nhìn quanh khoang lái.</p>`;
-  if (k == 'mam' && d.mam || k == 'po' && d.po) n.insertAdjacentHTML('beforeend', `<button type="button" class="mua" data-mua="${k}">${k == 'mam' ? 'Đặt bộ mâm này' : 'Đặt đầu pô này'}</button>`);
+  if (k == 'mam') n.innerHTML = `<p class="nh">${T('Kiểu mâm')} <span>${MAM[d.mam].ten}</span></p><div class="luoi-mam" role="radiogroup" aria-label="${T('Kiểu mâm')}">${nutChon(MAM, d.mam, 'mam', (x, i) => hinhMam(i) + `<b>${x.ten}</b>`)}</div><p class="ta">${MAM[d.mam].ta}.</p><p class="nh">${T('Màu mâm')} <span>${MAU_MAM[d.mauMam].ten}</span></p><div class="mau-mam" role="radiogroup" aria-label="${T('Màu mâm')}">${MAU_MAM.map((x, i) => `<button type="button" role="radio" data-mau="${i}" aria-checked="${i == d.mauMam}" tabindex="${i == d.mauMam ? 0 : -1}" aria-label="${x.ten}" title="${x.ten}" style="--m:${x.hex || 'linear-gradient(135deg,#d7dadd 50%,#2a2d31 50%)'}"></button>`).join('')}</div>`;
+  if (k == 'po') n.innerHTML = `<p class="nh">${T('Loại pô')}</p><div class="ds-po" role="radiogroup" aria-label="${T('Loại pô')}">${nutChon(PO, d.po, 'po', x => `<i style="--m:${x.mau}"></i><span><b>${x.ten}</b><small>${x.ta}</small></span>`)}</div>`;
+  if (k == 'may') n.innerHTML = `<p class="nh">${t.tenMay}</p>${t.veMay ? `<p class="ta">${t.veMay === true ? T('Khoang máy này là hình minh hoạ dựng lại.') : t.veMay}</p>` : ''}<ol class="ds-may">${c.diem.map((x, i) => `<li><button type="button" data-may="${i}" aria-expanded="false"><i>${i + 1}</i>${x.ten}</button><p>${x.ta}</p></li>`).join('')}</ol>`;
+  if (k == 'nt') n.innerHTML = `<p class="nh">${T('Chỗ ngồi')}</p><div class="ds-ghe" role="radiogroup" aria-label="${T('Chỗ ngồi')}">${[['lai', T('Ghế lái')], ['phu', T('Ghế phụ')], ['sau', T('Hàng sau')], ['cua', T('Ngoài cửa')]].filter(([q]) => q == 'cua' || t[q]).map(([q, x]) => `<button type="button" role="radio" data-ghe="${q}" aria-checked="${q == ve.phu}" tabindex="${q == ve.phu ? 0 : -1}">${x}</button>`).join('')}</div><p class="ta">${T('Kéo trên màn hình để nhìn quanh khoang lái.')}</p>`;
+  if (k == 'mam' && d.mam || k == 'po' && d.po) n.insertAdjacentHTML('beforeend', `<button type="button" class="mua" data-mua="${k}">${k == 'mam' ? T('Đặt bộ mâm này') : T('Đặt đầu pô này')}</button>`);
   veChuThich(k == 'may' ? c.diem : []); nutLuu();
 }
 $('#kham-pha').onclick = e => { const b = e.target.closest('button'); if (b) vao(b.dataset.k); };
@@ -144,7 +144,7 @@ let nhan = []; const ct = $('#chu-thich'), cs = ct.querySelector('svg');
 function veChuThich(ds) { mayDang = null; ct.querySelectorAll('button').forEach(b => b.remove()); cs.innerHTML = ''; ct.classList.toggle('hien-ct', !!ds.length);
   nhan = ds.map((x, i) => { const b = document.createElement('button'); b.type = 'button'; b.tabIndex = -1; b.innerHTML = `<i>${i + 1}</i><span>${x.ten}</span>`; b.onclick = () => chonMay(i); ct.append(b); const l = document.createElementNS('http://www.w3.org/2000/svg', 'path'); cs.append(l); return {b, l, x, y: null}; }); }
 /* điểm bấm nổi trên xe */
-const DIEM = [['cua', 'Cửa', [1, 0, 0]], ['mam', 'Mâm', [1, 0, 0]], ['po', 'Pô', null], ['may', 'Capo', null], ['nt', 'Nội thất', null]].map(([k, ten, m]) => { const b = document.createElement('button'); b.type = 'button'; b.tabIndex = -1; b.innerHTML = `<i></i><span>${ten}</span>`; b.onclick = () => vao(k); $('#diem').append(b); return {k, b, m}; });
+const DIEM = [['cua', T('Cửa'), [1, 0, 0]], ['mam', T('Mâm'), [1, 0, 0]], ['po', T('Pô'), null], ['may', T('Capo'), null], ['nt', T('Nội thất'), null]].map(([k, ten, m]) => { const b = document.createElement('button'); b.type = 'button'; b.tabIndex = -1; b.innerHTML = `<i></i><span>${ten}</span>`; b.onclick = () => vao(k); $('#diem').append(b); return {k, b, m}; });
 const q3 = new THREE.Vector3(), m3 = new THREE.Vector3();
 function veDiem() {
   const c = ve.c, ngoai = c && ve.cheDo == 'ngoai' && ve.yen;

@@ -4,9 +4,9 @@ const $ = s => document.querySelector(s);
 
 export function danhMuc({chonTheoXe, moLoai, moSp}) {
   const dau = $('#dau'), bang = $('#dm-bang'), nut = $('#nut-dm'), menu = $('#menu');
-  bang.innerHTML = `<div class="dm-cot dm-xe"><p>Chọn xe để xem phụ tùng lắp được.</p><button type="button" class="vien-vang" data-xe>Chọn theo xe</button></div>`
-    + LOAI.map(([k, t]) => { const ds = SP.filter(s => s.loai == k); return `<div class="dm-cot"><button type="button" data-het="${k}">${t}</button>${ds.length ? `<ul>${ds.map(s => `<li><button type="button" data-sp="${s.id}">${s.ten}</button></li>`).join('')}</ul>` : '<p>Chưa có sản phẩm trên web.</p>'}</div>`; }).join('');
-  $('#menu-than').innerHTML = `<a href="#nha">Trang chủ</a><a href="#dich-vu">Dịch vụ</a><a href="#cua-hang">Danh mục</a><div class="menu-nhom"><button type="button" class="vang" data-xe>Chọn theo xe</button>${LOAI.map(([k, t]) => `<button type="button" data-het="${k}">${t}</button>`).join('')}</div><a href="#cau-hinh">Xe 3D</a><button type="button" data-gara>Garage của bạn</button><button type="button" data-dat>Đặt lịch</button>`;
+  bang.innerHTML = `<div class="dm-cot dm-xe"><p>${T('Chọn xe để xem phụ tùng lắp được.')}</p><button type="button" class="vien-vang" data-xe>${T('Chọn theo xe')}</button></div>`
+    + LOAI.map(([k, t]) => { const ds = SP.filter(s => s.loai == k); return `<div class="dm-cot"><button type="button" data-het="${k}">${t}</button>${ds.length ? `<ul>${ds.map(s => `<li><button type="button" data-sp="${s.id}">${s.ten}</button></li>`).join('')}</ul>` : `<p>${T('Chưa có sản phẩm trên web.')}</p>`}</div>`; }).join('');
+  $('#menu-than').innerHTML = `<a href="#nha">${T('Trang chủ')}</a><a href="#dich-vu">${T('Dịch vụ')}</a><a href="#cua-hang">${T('Danh mục')}</a><div class="menu-nhom"><button type="button" class="vang" data-xe>${T('Chọn theo xe')}</button>${LOAI.map(([k, t]) => `<button type="button" data-het="${k}">${t}</button>`).join('')}</div><a href="#cau-hinh">${T('Xe 3D')}</a><button type="button" data-gara>${T('Garage của bạn')}</button><button type="button" data-dat>${T('Đặt lịch')}</button>`;
   const mo = d => { bang.hidden = !d; nut.setAttribute('aria-expanded', d); dau.classList.toggle('mo', d); };
   nut.onclick = () => mo(bang.hidden);
   $('#nut-menu').onclick = () => { mo(false); menu.showModal(); };

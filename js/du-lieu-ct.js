@@ -3,7 +3,7 @@
 const guong = (x, y, r, z) => [[x, y, z, r], [-x, y, z, r]];
 
 // chú thích dùng chung
-const C = {
+const C = dich({
   dau: ['Nắp châm dầu máy', 'Chỗ châm dầu động cơ. Mở ra thấy cặn nâu sữa là dấu hiệu nước làm mát lẫn vào dầu.'],
   bobin: ['Bobin đánh lửa', 'Mỗi xy-lanh một bobin, nằm ngay trên bu-gi. Bobin yếu làm máy rung và báo lỗi bỏ lửa.'],
   gio: ['Hộp lọc gió', 'Lọc sạch không khí trước khi vào tăng áp. Lọc bẩn làm xe ì và tốn xăng.'],
@@ -19,9 +19,9 @@ const C = {
   quylat: ['Nắp quy-lát', 'Che trục cam và xu-páp. Gioăng ở đây hay rò dầu khi xe lớn tuổi.'],
   ongnen: ['Ống dẫn khí nén', 'Đưa khí nén từ tăng áp sang bộ làm mát. Ống hở làm mất áp và hụt ga.'],
   ecu: ['Hộp điều khiển động cơ (ECU)', 'Tính lượng xăng, góc đánh lửa và áp tăng áp. Tinh chỉnh phần mềm là làm ở đây.'],
-};
+});
 
-export const CT = {
+export const CT = dich({
   m4: {
     may: 'S58', tenMay: 'S58, 6 xy-lanh thẳng hàng 3.0L', veMay: 'Động cơ S58 dựng minh hoạ, đặt trong khoang máy BMW M.',
     cua: {cuaT: {p: [.87, .6, .8], q: [0, -1.12, 0]}}, capo: {p: [0, .93, .86], q: [-.95, 0, 0]},
@@ -65,4 +65,4 @@ export const CT = {
     anhMay: {p: [-1.0, 2.35, -3.5], t: [0, .55, -1.05]},
     diem: [[0, -.75, 'Hộp gió từ nóc xe', 'Gió vào từ ống hút trên nóc rồi xuống thẳng động cơ.'], [.2, -.85, 'Cổ hút dãy xy-lanh', 'Động cơ V6 1.6L phát triển từ xe đua F1, đặt sau lưng ghế.'], [-.15, -1.06, 'Giảm xóc sau đặt ngang', 'Lò xo và giảm xóc nằm ngang, điều khiển qua thanh đẩy như xe đua.'], [-.045, -1.35, 'Khung giằng khoang máy', 'Giữ phần đuôi xe cứng vững và đỡ vỏ xe phía trên.'], [.3, -1.36, 'Tấm dẫn khí nóng', 'Đưa khí nóng từ khoang máy thoát ra phía sau.'], [-.42, -.78, 'Bó ống nước và cáp điện', 'Nối động cơ, pin và các két làm mát hai bên hông.'], [.1, -1.5, 'Cụm hộp số', 'Hộp số nằm sau động cơ, truyền lực ra hai bánh sau.']],
   },
-};
+});

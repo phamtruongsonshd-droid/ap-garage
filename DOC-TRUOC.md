@@ -23,3 +23,4 @@ Website tĩnh, không cần build. Xem trên máy: `npx http-server ap-garage -p
 - Mô hình gốc của M4 CSL và GT Black Series không có máy, nên khoang máy hai xe này là hình minh hoạ ghép lại (xem trên). Ba xe còn lại dùng máy có sẵn trong mô hình.
 - Phần dịch vụ (Modified, Repair, Motor, Green Slip, Pink Slip): sửa chữ trong `index.html`, mục `#dich-vu`.
 - Web trên mạng: https://phamtruongsonshd-droid.github.io/ap-garage/. Sửa xong thì chạy `CAP-NHAT-AP-GARAGE.cmd` ở thư mục ngoài để đăng lại, khoảng 1 phút sau web mới đổi.
+- Tiếng Anh: bảng dịch ở `js/tieng.js`. Đổi chữ tiếng Việt thì đổi luôn vế trái trong bảng, rồi chạy `node cong-cu/kiem-dich.mjs` để tìm câu còn thiếu. Link mở thẳng bản tiếng Anh: thêm `?lang=en`, tiếng Việt: `?lang=vi`.

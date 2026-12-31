@@ -6,6 +6,7 @@
 <title>AP Garage | BMW M và Mercedes-AMG</title>
 <meta name="description" content="AP Garage: độ xe, sửa chữa, động cơ, Green Slip, Pink Slip. Xem BMW M và Mercedes-AMG 3D: mở cửa, mở capo, đổi mâm, đổi pô, xem nội thất, đặt phụ tùng.">
 <meta name="theme-color" content="#000000">
+<script src="js/tieng.js"></script>
 <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/logo/icon-192.png">
 <link rel="preload" href="assets/fonts/montserrat-vietnamese-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -24,7 +25,7 @@
     <a class="logo" href="#nha" aria-label="AP Garage, về đầu trang"><img src="assets/logo/AP-vang.svg" alt="AP" width="58" height="55"></a>
     <a href="#cau-hinh" data-muc="cau-hinh">Xe 3D</a><button type="button" data-dat>Đặt lịch</button>
   </nav>
-  <div class="dau-phai"><button id="nut-don" class="nut-dau" type="button" aria-label="Đơn hàng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4zM8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5"/></svg><b id="dem-don" hidden>0</b></button>
+  <div class="dau-phai"><div id="tieng" role="group" aria-label="Ngôn ngữ"><button type="button" data-l="vi" lang="vi" title="Tiếng Việt">VI</button><button type="button" data-l="en" lang="en" title="English">EN</button></div><button id="nut-don" class="nut-dau" type="button" aria-label="Đơn hàng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4zM8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5"/></svg><b id="dem-don" hidden>0</b></button>
   <button id="nut-gara" class="nut-dau" type="button" aria-label="Xe đã lưu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9.5L12 4l9 5.5V21M7 21v-8h10v8M7 17h10"/></svg><b id="dem" hidden>0</b></button>
   <button id="nut-menu" class="nut-dau" type="button" aria-label="Mở menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h18M3 12h18M3 17.5h13"/></svg></button></div>
   <div id="dm-bang" hidden></div>
@@ -147,6 +148,7 @@
     <div class="sp-nut ca"><button type="submit" class="chinh">Đặt hàng</button><button type="button" id="tra-ve">Về đơn hàng</button></div>
   </form>
   <div id="tra-xong" hidden></div></dialog>
-<noscript>Trang này cần bật JavaScript để hiển thị xe 3D.</noscript>
+<noscript>Trang này cần bật JavaScript để hiển thị xe 3D. This page needs JavaScript to show the 3D cars.</noscript>
+<script>dichTrang()</script>
 <script type="module" src="js/chinh.js"></script>
 </body></html>

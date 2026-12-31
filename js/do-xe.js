@@ -3,25 +3,25 @@ import * as THREE from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {veCanvas} from './dung-chung.js';
 
-export const MAM = [
+export const MAM = dich([
   {ten: 'Nguyên bản', ta: 'Mâm theo xe'},
   {ten: '5 chấu kép', ta: 'Thể thao, dễ vệ sinh'},
   {ten: '10 chấu mảnh', ta: 'Kiểu rèn nguyên khối, thoáng phanh'},
   {ten: 'Lưới chữ Y', ta: 'Phong cách xe đua GT'},
   {ten: '7 chấu bản to', ta: 'Kiểu monoblock cổ điển'},
   {ten: 'Quạt gió', ta: 'Cánh kín, hút gió làm mát phanh'},
-];
-export const MAU_MAM = [
+]);
+export const MAU_MAM = dich([
   {ten: 'Mặc định', hex: null}, {ten: 'Bạc phay', hex: '#c9cdd1', m: 1, r: .24}, {ten: 'Đen bóng', hex: '#121417', m: .5, r: .2},
   {ten: 'Đồng', hex: '#8a5a34', m: .9, r: .34}, {ten: 'Vàng', hex: '#c99a3c', m: .95, r: .28}, {ten: 'Trắng', hex: '#eceeef', m: .1, r: .35},
-];
-export const PO = [
+]);
+export const PO = dich([
   {ten: 'Nguyên bản', ta: 'Đầu pô theo xe', mau: 'linear-gradient(90deg,#5b6167,#c3c8cc)'},
   {ten: 'Titan cháy xanh', ta: 'Nhẹ, đổi màu theo nhiệt', mau: 'linear-gradient(90deg,#b9a27c,#7a4e8f 45%,#2f63c0 72%,#5fb4d8)'},
   {ten: 'Sợi carbon', ta: 'Vỏ carbon, lõi inox', mau: 'repeating-linear-gradient(45deg,#15171a 0 4px,#33383d 4px 8px)'},
   {ten: 'Inox vát chéo', ta: 'Miệng cắt xéo, đánh bóng', mau: 'linear-gradient(90deg,#8d9398,#f4f6f7 50%,#9aa0a5)'},
   {ten: 'Đen viền đồng', ta: 'Phủ gốm đen mờ', mau: 'linear-gradient(90deg,#17191c 78%,#b5793f 78%)'},
-];
+]);
 
 /* ---------- mâm ---------- */
 // một nan: các mặt cắt {r bán kính, a góc, w bề rộng, x mặt ngoài, d bề dày}

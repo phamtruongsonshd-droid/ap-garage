@@ -1,6 +1,6 @@
 // ===== SỬA THÔNG TIN XE Ở ĐÂY =====
 // ps: công suất, s100: 0-100 km/h (để dành cho phần giới thiệu trang chủ). Bản lề, đầu pô, chú thích máy: js/du-lieu-ct.js
-export const XE = [
+export const XE = dich([
   {id: 'm4', ten: 'BMW M4 CSL', so: 'M4', ngan: 'M4 CSL', ps: 550, s100: 3.7,
    mau: [{ten: 'Xám Frozen Brooklyn', hex: '#80868c', nham: 1}, {ten: 'Trắng Alpine', hex: '#eef0f1'}, {ten: 'Đen Sapphire', hex: '#0d0f12'}, {ten: 'Xanh Isle of Man', hex: '#0c3f8f'}],
    thongSo: [['Động cơ', '3.0L 6 xy-lanh, tăng áp kép'], ['Công suất', '550 mã lực'], ['Mô-men xoắn', '650 Nm'], ['0–100 km/h', '3,7 giây'], ['Tốc độ tối đa', '307 km/h'], ['Dẫn động', 'Cầu sau']]},
@@ -16,7 +16,7 @@ export const XE = [
   {id: 'one', ten: 'Mercedes-AMG ONE', so: 'ONE', ngan: 'AMG ONE', ps: 1063, s100: 2.9,
    mau: [{ten: 'Bạc High-Tech', hex: '#b9bdc0'}, {ten: 'Đen Obsidian', hex: '#0d0f12'}, {ten: 'Trắng Polar', hex: '#eef0f1'}, {ten: 'Đỏ Patagonia', hex: '#8d0f1a'}],
    thongSo: [['Động cơ', '1.6L V6 hybrid, 4 mô-tơ điện'], ['Công suất', '1.063 mã lực'], ['Pin', '8,4 kWh'], ['0–100 km/h', '2,9 giây'], ['Tốc độ tối đa', '352 km/h'], ['Dẫn động', '4MATIC+, 4 bánh']]},
-];
+]);
 
 export const NGUON = [
   ['BMW M4 CSL', 'mpgs.studio', 'https://sketchfab.com/3d-models/bmw-m4csl-b53782a00cc240a191d5d7d005af1423'],
