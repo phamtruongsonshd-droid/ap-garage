@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AP Garage | BMW M và Mercedes-AMG</title>
 <meta name="description" content="AP Garage: độ xe, sửa chữa, động cơ, Green Slip, Pink Slip. Xem BMW M và Mercedes-AMG 3D: mở cửa, mở capo, đổi mâm, đổi pô, xem nội thất, đặt phụ tùng.">
-<meta name="theme-color" content="#d5d8da">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/logo/icon-192.png">
-<link rel="preload" href="assets/fonts/anton-vietnamese-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/montserrat-vietnamese-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/video/trang-chu.webp" as="image">
 <link rel="stylesheet" href="css/style.css">
 <script type="importmap">{"imports":{"three":"./js/vendor/three.module.min.js","three/addons/":"./js/vendor/addons/"}}</script>
@@ -17,22 +17,48 @@
 <canvas id="khung3d" aria-hidden="true"></canvas>
 
 <header id="dau">
-  <a class="logo" href="#nha" aria-label="AP Garage, về đầu trang"><img src="assets/logo/AP-vang.svg" alt="AP" width="40" height="38"></a>
+  <div class="dau-trai"><a id="dau-goi" class="nut-dau" href="#lich" data-lien-he aria-label="Liên hệ garage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.7l1.5 4.3-2 1.5a12 12 0 0 0 5.9 5.9l1.5-2 4.3 1.5v2.7a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg></a><button type="button" class="nut-dau" data-dat aria-label="Đặt lịch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14v14H5zM5 10.5h14M9 3.5V8M15 3.5V8"/></svg></button></div>
   <nav aria-label="Chính">
-    <a href="#nha" data-muc="nha">Trang chủ</a><a href="#cau-hinh" data-muc="cau-hinh">Cấu hình</a><a href="#cua-hang" data-muc="cua-hang">Phụ tùng</a><a href="#dich-vu" data-muc="dich-vu">Dịch vụ</a>
+    <a href="#dich-vu" data-muc="dich-vu">Dịch vụ</a><button type="button" id="nut-dm" data-muc="cua-hang" aria-expanded="false" aria-controls="dm-bang">Danh mục</button>
+    <a class="logo" href="#nha" aria-label="AP Garage, về đầu trang"><img src="assets/logo/AP-vang.svg" alt="AP" width="58" height="55"></a>
+    <a href="#cau-hinh" data-muc="cau-hinh">Xe 3D</a><button type="button" data-dat>Đặt lịch</button>
   </nav>
-  <button id="nut-don" class="nut-dau" type="button" aria-label="Đơn hàng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4zM8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5"/></svg><b id="dem-don" hidden>0</b></button>
+  <div class="dau-phai"><button id="nut-don" class="nut-dau" type="button" aria-label="Đơn hàng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4zM8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5"/></svg><b id="dem-don" hidden>0</b></button>
   <button id="nut-gara" class="nut-dau" type="button" aria-label="Xe đã lưu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9.5L12 4l9 5.5V21M7 21v-8h10v8M7 17h10"/></svg><b id="dem" hidden>0</b></button>
+  <button id="nut-menu" class="nut-dau" type="button" aria-label="Mở menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h18M3 12h18M3 17.5h13"/></svg></button></div>
+  <div id="dm-bang" hidden></div>
 </header>
 
 <main>
 <section id="nha">
   <picture><source media="(max-width: 820px)" srcset="assets/video/trang-chu-nho.gif"><img id="phim" src="assets/video/trang-chu.gif" alt="" width="640" height="360"></picture>
-  <!-- Phần giới thiệu đã gỡ, nội dung mới đặt vào đây -->
-  <h1 class="an-chu">AP Garage</h1>
-  <div id="danh-muc"><nav id="dm-nut" aria-label="Danh mục"></nav><div id="dm-bang" hidden></div></div>
+  <div class="nha-giua"><img src="assets/logo/AP-vang.svg" alt="" width="180" height="170"><h1>AP Garage</h1>
+    <div class="nha-nut"><a class="vien-vang" href="#dich-vu">Dịch vụ</a><button type="button" class="vien-vang" id="nut-lich" data-dat aria-haspopup="dialog">Đặt lịch</button></div></div>
   <button type="button" id="dung-phim" aria-label="Dừng ảnh động"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-dung" d="M9 6v12M15 6v12"/><path class="i-chay" d="M8 5.5v13l10.5-6.5z"/></svg></button>
-  <button type="button" class="cuon" id="nut-lich" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14v14H5zM5 10.5h14M9 3.5V8M15 3.5V8"/></svg>Đặt lịch</button>
+</section>
+
+<section id="dich-vu">
+  <div class="gioi-thieu"><h2>Mọi việc của chiếc&nbsp;xe, trong một garage.</h2><p>Độ xe, sửa chữa, động cơ, tới Pink Slip và Green Slip để đăng ký xe tại NSW. Chọn dịch vụ rồi hẹn ngày mang xe tới.</p></div>
+  <ul id="ds-dv">
+    <li class="the-trang"><h3>Độ xe<br>theo ý bạn</h3><ul><li>Mâm, pô và ngoại thất</li><li>Tinh chỉnh động cơ</li><li>Lắp phụ tùng chọn trong Danh mục</li><li>Xem thử mâm và pô trên xe 3D</li></ul><button type="button" class="nut-gach" data-dat="Độ xe">Đặt lịch</button></li>
+    <li class="the-cat"><h3>Sửa chữa<br>và động cơ</h3><ul><li>Kiểm tra tổng quát, thay dầu</li><li>Phanh, giảm xóc, điện</li><li>Phụ tùng hao mòn</li><li>Tăng áp, làm mát, đánh lửa, rò dầu</li></ul><button type="button" class="nut-gach" data-dat="Sửa chữa, bảo dưỡng;Động cơ">Đặt lịch</button></li>
+    <li class="the-vang"><h3>Pink Slip<br>và Green Slip</h3><ul><li>Pink Slip: kiểm tra an toàn eSafety để gia hạn đăng ký</li><li>Kiểm tra phanh, lốp, đèn, dây an toàn, thân xe</li><li>Green Slip: bảo hiểm bắt buộc CTP, cần có trước khi đăng ký xe</li></ul><button type="button" class="nut-gach" data-dat="Green Slip (CTP);Pink Slip (eSafety)">Đặt lịch</button></li>
+  </ul>
+  <div class="dv-them"><h3>Dịch vụ thêm</h3><ul id="ds-lap"></ul><button type="button" class="nut-gach" data-dat>Đặt lịch</button></div>
+</section>
+
+<section id="anh-xe" aria-label="Khám phá xe 3D"><ul>
+  <li><button type="button" data-thu="mam"><img src="assets/anh-xe/mam.webp" alt="" width="640" height="800" loading="lazy"><span>Đổi mâm</span></button></li>
+  <li><button type="button" data-thu="po"><img src="assets/anh-xe/po.webp" alt="" width="640" height="800" loading="lazy"><span>Đổi pô</span></button></li>
+  <li><button type="button" data-thu="may"><img src="assets/anh-xe/may.webp" alt="" width="640" height="800" loading="lazy"><span>Khoang máy</span></button></li>
+  <li><button type="button" data-thu="nt"><img src="assets/anh-xe/nt.webp" alt="" width="640" height="800" loading="lazy"><span>Nội thất</span></button></li>
+</ul></section>
+
+<section id="cua-hang">
+  <div class="dv-dau"><h2>Danh mục sản phẩm</h2><p>Chọn xe để chỉ thấy món lắp được. Mâm và pô thử được ngay trên xe 3D trước khi đặt.</p></div>
+  <div class="loc"><div id="loc-xe" role="group" aria-label="Lọc theo xe"></div><div id="loc-loai" role="group" aria-label="Lọc theo loại"></div></div>
+  <p id="so-sp" role="status"></p>
+  <ul id="ds-sp"></ul>
 </section>
 
 <section id="cau-hinh">
@@ -58,7 +84,7 @@
     <div id="ngu-canh" hidden></div>
     <div id="co-ban">
     <div class="nhom"><p class="nh">Màu sơn <span id="ten-mau"></span></p><div id="mau" role="radiogroup" aria-label="Màu sơn"></div></div>
-    <div class="nhom"><p class="nh">Ánh sáng</p><div id="sang" role="radiogroup" aria-label="Ánh sáng"><button type="button" role="radio" data-s="studio">Studio</button><button type="button" role="radio" data-s="hoangHon">Hoàng hôn</button><button type="button" role="radio" data-s="dem">Đêm</button></div></div>
+    <div class="nhom"><p class="nh">Ánh sáng</p><div id="sang" role="radiogroup" aria-label="Ánh sáng"><button type="button" role="radio" data-s="dem">Đêm</button><button type="button" role="radio" data-s="studio">Studio</button><button type="button" role="radio" data-s="hoangHon">Hoàng hôn</button></div></div>
     <dl id="thong-so"></dl>
     </div>
     <button id="luu" type="button"><span>Lưu vào garage</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></i></button>
@@ -66,34 +92,18 @@
   </aside>
 </div></section>
 
-<section id="cua-hang">
-  <div class="dv-dau"><h2>Phụ tùng cho xe bạn</h2><p>Chọn xe để chỉ thấy món lắp được. Mâm và pô thử được ngay trên xe 3D trước khi đặt.</p></div>
-  <div class="loc"><div id="loc-xe" role="group" aria-label="Lọc theo xe"></div><div id="loc-loai" role="group" aria-label="Lọc theo loại"></div></div>
-  <p id="so-sp" role="status"></p>
-  <ul id="ds-sp"></ul>
-</section>
-
-<section id="dich-vu">
-  <div class="dv-dau"><h2>Garage phục vụ</h2><p>Từ độ xe, sửa chữa tới giấy tờ đăng kiểm và bảo hiểm bắt buộc tại NSW.</p></div>
-  <ol id="ds-dv">
-    <li data-lich="Độ xe"><h3>Modified</h3><div><b>Độ xe theo ý bạn</b><p>Mâm, pô, ngoại thất và tinh chỉnh động cơ. Thử trước ngay trên xe 3D rồi mang cấu hình tới garage.</p></div><button type="button" data-thu="mam">Thử mâm và pô</button></li>
-    <li data-lich="Sửa chữa, bảo dưỡng"><h3>Repair</h3><div><b>Sửa chữa, bảo dưỡng</b><p>Kiểm tra tổng quát, phanh, giảm xóc, điện, thay dầu và phụ tùng hao mòn.</p></div></li>
-    <li data-lich="Động cơ"><h3>Motor</h3><div><b>Động cơ</b><p>Chẩn đoán và sửa phần máy: tăng áp, làm mát, đánh lửa, rò dầu. Mở nắp capo trên xe 3D để biết từng linh kiện nằm ở đâu.</p></div><button type="button" data-thu="may">Mở khoang máy</button></li>
-    <li data-lich="Green Slip (CTP)"><h3>Green Slip</h3><div><b>Bảo hiểm bắt buộc CTP</b><p>Bảo hiểm thương tật cho người, cần có trước khi đăng ký hoặc gia hạn đăng ký xe tại NSW.</p></div></li>
-    <li data-lich="Pink Slip (eSafety)"><h3>Pink Slip</h3><div><b>Kiểm tra an toàn eSafety</b><p>Kiểm tra phanh, lốp, đèn, dây an toàn và thân xe để gia hạn đăng ký tại NSW.</p></div></li>
-  </ol>
-  <h3 class="lap-dau">Lắp đặt &amp; dịch vụ</h3>
-  <ul id="ds-lap"></ul>
-</section>
 </main>
 
 <footer>
-  <img src="assets/logo/AP-vang.svg" alt="AP" width="84" height="79" loading="lazy">
-  <div><p>AP Garage không phải đại lý chính hãng của các hãng xe trên trang này. Tên xe, logo và nhãn hiệu thuộc về chủ sở hữu tương ứng.</p>
+  <div class="cuoi-tren"><div><h2>Hẹn ngày mang xe tới garage.</h2><button type="button" class="nut-gach" data-dat>Đặt lịch</button></div>
+    <div class="cuoi-cot"><p>Garage</p><a href="#dich-vu">Dịch vụ</a><a href="#cua-hang">Danh mục</a><a href="#cau-hinh">Xe 3D</a></div>
+    <div class="cuoi-cot" id="cuoi-lh"><p>Liên hệ</p></div></div>
+  <div class="cuoi-duoi"><p>AP Garage không phải đại lý chính hãng của các hãng xe trên trang này. Tên xe, logo và nhãn hiệu thuộc về chủ sở hữu tương ứng.</p>
   <details><summary>Nguồn mô hình 3D</summary><ul id="nguon"></ul><p>Mô hình đã được nén, tách cửa, capo, mâm và chỉnh vật liệu. Hình phụ tùng dựng 3D, capo lấy từ mô hình M8 Competition. Logo các hãng lấy từ car-brand-logos, dùng để nhận diện xe. Động cơ của M4 CSL do AP Garage dựng minh hoạ. Khoang máy GT Black Series ghép từ mô hình G 63 và M8 Competition. Khoang lái và linh kiện khoang máy M4 CSL ghép từ mô hình M8 Competition, có chỉnh hình dáng, màu và vật liệu.</p></details></div>
 </footer>
-<a id="goi-nhanh" href="#lich" aria-label="Liên hệ garage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.7l1.5 4.3-2 1.5a12 12 0 0 0 5.9 5.9l1.5-2 4.3 1.5v2.7a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg></a>
+<a id="goi-nhanh" href="#lich" data-lien-he aria-label="Liên hệ garage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.7l1.5 4.3-2 1.5a12 12 0 0 0 5.9 5.9l1.5-2 4.3 1.5v2.7a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg></a>
 
+<dialog id="menu" aria-labelledby="menu-ten"><div class="gara-dau"><h2 id="menu-ten">Menu</h2><button type="button" class="dong" aria-label="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div id="menu-than"></div></dialog>
 <dialog id="gara" aria-labelledby="gara-ten"><div class="gara-dau"><h2 id="gara-ten">Garage của bạn</h2><button type="button" id="dong" aria-label="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><ul id="ds-gara"></ul><button type="button" id="chep">Sao chép danh sách</button></dialog>
 <dialog id="sp" aria-labelledby="sp-ten"><div id="sp-than"></div></dialog>
 <dialog id="xe-toi" aria-labelledby="xe-toi-ten"><form method="dialog"><div class="gara-dau"><h2 id="xe-toi-ten">Xe của bạn</h2><button type="button" class="dong" aria-label="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div id="xe-toi-o" class="o-xe"></div><div class="sp-nut"><button type="submit" class="chinh">Xem phụ tùng</button></div></form></dialog>

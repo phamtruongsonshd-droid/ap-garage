@@ -5,11 +5,11 @@ Website tĩnh, không cần build. Xem trên máy: `npx http-server ap-garage -p
 - Sửa tên xe, thông số, màu sơn: `js/du-lieu.js`
 - Sản phẩm mục Phụ tùng (tên, giá, xe lắp được, hết hàng) và số điện thoại, email nhận đơn: `js/du-lieu-sp.js`. Giá để `null` thì web ghi "Báo giá".
 - Danh sách hãng, dòng, mã, năm và màu xe khách chọn: `js/du-lieu-hang.js`. Thêm hãng thì dựng lại tấm logo `assets/logo/hang.webp` bằng `cong-cu/tao-logo-hang.mjs`.
-- Thanh danh mục trang chủ và mục Lắp đặt & dịch vụ: `LOAI` và `DICH_VU` trong `js/du-lieu-sp.js`.
+- Bảng Danh mục ở đầu trang và menu: `js/danh-muc.js`, lấy từ `LOAI`, `SP`. Ba thẻ dịch vụ: mục `#dich-vu` trong `index.html`. Khung Dịch vụ thêm: `DICH_VU` trong `js/du-lieu-sp.js`.
+- Dải ảnh khám phá xe 3D: `assets/anh-xe/*.webp`, chụp bằng `cong-cu/chup-anh-xe.mjs`.
 - Ô Đặt lịch trang chủ: `js/dat-lich.js`, gửi tới số điện thoại và email trong `LIEN_HE` (`js/du-lieu-sp.js`).
 - Ô Thanh toán: `js/thanh-toan.js`. Liên kết trả thẻ, ảnh mã QR, danh sách hãng vận chuyển và phí: `THANH_TOAN`, `VAN_CHUYEN` trong `js/du-lieu-sp.js`. Không đặt ô nhập số thẻ trên web.
 - Hình sản phẩm: `assets/phu-tung/<id>.webp`, chụp từ mô hình 3D bằng `cong-cu/chup-san-pham.mjs`. Có ảnh thật thì thay file cùng tên (tỉ lệ 4:3).
-- Phần giới thiệu trang chủ đang bỏ trống: đặt nội dung mới vào chỗ ghi chú trong mục `#nha` của `index.html`.
 - Màu giao diện, cỡ chữ: đầu phần `:root` trong `css/style.css`
 - Mô hình xe dùng giấy phép CC BY 4.0: phải giữ mục "Nguồn mô hình 3D" ở chân trang.
 - Ảnh động trang chủ: `assets/video/trang-chu.gif` (máy tính), `trang-chu-nho.gif` (điện thoại), ảnh tĩnh `trang-chu.webp`. File `trang-chu.mp4` là bản gốc để dựng lại GIF, web không tải file này.

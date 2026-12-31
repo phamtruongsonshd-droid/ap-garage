@@ -5,27 +5,27 @@ import {taoSan, bong, khung, giamDan, veCanvas, kep, TINH} from './dung-chung.js
 export const ANH_SANG = {
   studio: {rem: '#dfe2e4', san: '#8b9196', so: '#ffffff', ei: 1},
   hoangHon: {rem: '#d9b48f', san: '#7d6a60', so: '#fff6ea', ei: .95},
-  dem: {rem: '#343a42', san: '#1c2025', so: '#c9d3de', ei: .95},
+  dem: {rem: '#131315', san: '#0c0c0d', so: '#4a4a50', ei: 1.05},
 };
 const v3 = a => new THREE.Vector3(...a);
 export function canhVe(envs, ds) {
-  const s = new THREE.Scene(); s.environment = envs.studio; s.background = new THREE.Color(ANH_SANG.studio.rem);
+  const s = new THREE.Scene(); s.environment = envs.dem; s.background = new THREE.Color(ANH_SANG.dem.rem);
   const cam = new THREE.PerspectiveCamera(26, 1, .1, 200);
   const rg = new THREE.PlaneGeometry(60, 16, 900, 1), p = rg.attributes.position, col = [];
   for (let i = 0; i < p.count; i++) { const x = p.getX(i), a = Math.sin(x * 4.3 + Math.sin(x * .9) * 1.6) * .5 + .5, b = Math.sin(x * 9.7 + 1.3) * .5 + .5;
     const v = .84 + a * .13 + b * .04; col.push(v, v, v); p.setZ(i, a * .3); }
   rg.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
-  const rem = new THREE.Mesh(rg, new THREE.MeshBasicMaterial({vertexColors: true, toneMapped: false})); rem.position.set(0, 8, -5.5); s.add(rem);
+  const rem = new THREE.Mesh(rg, new THREE.MeshBasicMaterial({color: ANH_SANG.dem.rem, vertexColors: true, toneMapped: false})); rem.position.set(0, 8, -5.5); s.add(rem);
   const so = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({transparent: true, toneMapped: false, depthWrite: false})); so.position.set(0, 2.6, -3.6); s.add(so);
   const bs = new THREE.Mesh(so.geometry, new THREE.MeshBasicMaterial({transparent: true, toneMapped: false, depthWrite: false, opacity: .3, color: 0x30363c})); bs.position.set(.1, 2.52, -4.2); s.add(bs);
   const tex = {};
   for (const x of ds) { const ve = (mo) => veCanvas(1400, 760, (c, w, h) => { c.font = '640px Anton'; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; if (mo) c.filter = 'blur(22px)'; c.fillStyle = '#fff'; const m = c.measureText(x.so); const k = Math.min(1, 1300 / m.width); c.setTransform(k, 0, 0, 1, w / 2, 0); c.fillText(x.so, 0, 690); }); tex[x.id] = [ve(0), ve(1)]; }
-  const san = taoSan(70, 40, {mau: ANH_SANG.studio.san, mauXa: ANH_SANG.studio.san, guong: .46, mo: .8, gan: 60, xa: 90}); san.position.z = 13.6; s.add(san);
+  const san = taoSan(70, 40, {mau: ANH_SANG.dem.san, mauXa: ANH_SANG.dem.san, guong: .46, mo: .8, gan: 60, xa: 90}); san.position.z = 13.6; s.add(san);
   const ban = new THREE.Group(); s.add(ban);
   const den = new THREE.PointLight(0xffffff, 0, 6, 1.4); ban.add(den); // đèn soi khoang máy và nội thất
   const hat = new THREE.HemisphereLight(0xffffff, 0x8b9096, 0); s.add(hat); // sáng đều trong khoang lái, không tạo đốm loá
-  const xe = {}, ct = {}; let hien = null, vao = 1, ht = 'studio';
-  const d = {rem: new THREE.Color(ANH_SANG.studio.rem), san: new THREE.Color(ANH_SANG.studio.san), so: new THREE.Color('#fff')};
+  const xe = {}, ct = {}; let hien = null, vao = 1, ht = 'dem';
+  const d = {rem: new THREE.Color(ANH_SANG.dem.rem), san: new THREE.Color(ANH_SANG.dem.san), so: new THREE.Color(ANH_SANG.dem.so)};
   // máy ảnh: chỗ đứng, điểm nhìn, góc mở, độ lệch nhường bảng
   const M = {p: v3([0, 1.75, 15]), t: v3([0, 1.55, 0]), f: 24, ox: 0, oy: 0}, nh = {x: 0, y: 0, dx: 0, dy: 0}, rc = new THREE.Raycaster(), tv = new THREE.Vector3(), tv2 = new THREE.Vector3(), truc = new THREE.Vector3();
   let cd = 'ngoai', phu = 'lai', soi = null, tCd = 0, W = 1, H = 1, vuaDoi = false;

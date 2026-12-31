@@ -1,6 +1,6 @@
 // Ô "Đặt lịch": khách điền tên, số điện thoại, email, dịch vụ, ngày giờ, ghi chú rồi gửi cho garage qua email hoặc tin nhắn.
 // Số điện thoại và email nhận lịch lấy từ LIEN_HE trong js/du-lieu-sp.js
-import {LIEN_HE, DICH_VU} from './du-lieu-sp.js';
+import {LIEN_HE, DICH_VU, DICH_VU_CHINH} from './du-lieu-sp.js';
 import {docXe, chuXe, sach} from './chon-xe.js';
 
 const $ = s => document.querySelector(s), hai = n => String(n).padStart(2, '0');
@@ -8,13 +8,16 @@ export const loiSdt = v => { const n = v.replace(/\D/g, '').length; return v && 
 export function datLich() {
   const hop = $('#lich'), form = $('#lich-form'), xong = $('#lich-xong'), {dienThoai: t, email: m} = LIEN_HE, so = t.replace(/[^\d+]/g, '');
   $('#lich-goi').innerHTML = t || m ? `<p class="nh">Liên hệ trực tiếp</p><div class="sp-nut">${t ? `<a href="tel:${so}">Gọi ${sach(t)}</a>` : ''}${m ? `<a href="mailto:${m}">Email garage</a>` : ''}</div>` : '';
-  // danh sách chọn = các mục ở phần Dịch vụ (data-lich trong index.html) + DICH_VU trong js/du-lieu-sp.js
-  $('#lich-dv div').innerHTML = [...[...document.querySelectorAll('#ds-dv [data-lich]')].map(e => e.dataset.lich), ...DICH_VU.map(d => d.ten)].map(d => `<label><input type="checkbox" name="dv" value="${sach(d)}"><span>${sach(d)}</span></label>`).join('');
+  // danh sách chọn = DICH_VU_CHINH + DICH_VU trong js/du-lieu-sp.js
+  $('#lich-dv div').innerHTML = [...DICH_VU_CHINH, ...DICH_VU.map(d => d.ten)].map(d => `<label><input type="checkbox" name="dv" value="${sach(d)}"><span>${sach(d)}</span></label>`).join('');
   const oDv = [...form.querySelectorAll('[name=dv]')], dvChon = () => oDv.filter(o => o.checked).map(o => o.value);
   const doi = sua => { form.hidden = !sua; xong.hidden = sua; };
-  $('#nut-lich').onclick = () => { const n = new Date(); form.ngay.min = `${n.getFullYear()}-${hai(n.getMonth() + 1)}-${hai(n.getDate())}`; doi(true); hop.showModal(); };
-  // nút điện thoại nổi: có số thì gọi luôn, chưa có số thì mở ô Đặt lịch
-  const goi = $('#goi-nhanh'); if (t) { goi.href = `tel:${so}`; goi.setAttribute('aria-label', `Gọi garage ${t}`); } else goi.onclick = e => { e.preventDefault(); $('#nut-lich').click(); };
+  // nút có data-dat mở ô này; data-dat="A;B" thì chọn sẵn dịch vụ A và B
+  const mo = (chon = []) => { const n = new Date(); form.ngay.min = `${n.getFullYear()}-${hai(n.getMonth() + 1)}-${hai(n.getDate())}`; if (chon.length) for (const o of oDv) o.checked = chon.includes(o.value); kiem(); doi(true); document.querySelector('#menu[open]')?.close(); hop.showModal(); hop.scrollTop = 0; };
+  document.addEventListener('click', e => { const b = e.target.closest('[data-dat]'); if (b) mo(b.dataset.dat.split(';').filter(Boolean)); });
+  // nút gọi (nổi trên điện thoại, đầu trang): có số thì gọi luôn, chưa có số thì mở ô Đặt lịch
+  for (const goi of document.querySelectorAll('[data-lien-he]')) if (t) { goi.href = `tel:${so}`; goi.setAttribute('aria-label', `Gọi garage ${t}`); } else goi.onclick = e => { e.preventDefault(); mo(); };
+  $('#cuoi-lh').insertAdjacentHTML('beforeend', '<button type="button" data-dat>Đặt lịch</button>' + (t ? `<a href="tel:${so}">${sach(t)}</a>` : '') + (m ? `<a href="mailto:${m}">Email</a>` : ''));
   hop.addEventListener('click', e => { if (e.target == hop || e.target.closest('.dong')) hop.close(); });
   const kiem = () => { oDv[0].setCustomValidity(dvChon().length ? '' : 'Bạn chọn ít nhất một dịch vụ nhé.'); const {ngay, gio, sdt} = form;
     sdt.setCustomValidity(loiSdt(sdt.value));

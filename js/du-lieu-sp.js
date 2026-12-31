@@ -18,7 +18,9 @@ export const VAN_CHUYEN = ['Australia Post', 'StarTrack', 'CouriersPlease', 'Ara
 // den, noi: chưa có sản phẩm, thêm vào SP bên dưới với loai: 'den' hoặc 'noi' là tự hiện
 export const LOAI = [['den', 'Đèn xe'], ['than', 'Thân vỏ'], ['noi', 'Nội thất'], ['mam', 'Mâm'], ['po', 'Pô'], ['phanh', 'Phanh']];
 
-// Mục "Lắp đặt & dịch vụ": hiện ở thanh danh mục trang chủ và cuối phần Dịch vụ
+// Dịch vụ chính, tên hiện trong ô Đặt lịch. Đổi tên ở đây thì đổi luôn data-dat của thẻ dịch vụ trong index.html
+export const DICH_VU_CHINH = ['Độ xe', 'Sửa chữa, bảo dưỡng', 'Động cơ', 'Green Slip (CTP)', 'Pink Slip (eSafety)'];
+// Khung "Dịch vụ thêm" ở phần Dịch vụ
 export const DICH_VU = [
   {ten: 'Sơn xe', ta: 'Sơn chi tiết thân vỏ và phụ tùng theo màu xe.'},
   {ten: 'Lắp đặt', ta: 'Lắp mâm, pô, phanh và chi tiết thân vỏ tại garage.'},

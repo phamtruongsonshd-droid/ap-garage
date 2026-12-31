@@ -28,7 +28,7 @@ const baoLoi = m => { man.classList.add('hong'); man.innerHTML = `<p>${m}</p>`; 
 let rd;
 try { rd = new THREE.WebGLRenderer({canvas: $('#khung3d'), antialias: true, powerPreference: 'high-performance'}); }
 catch (e) { baoLoi('Trình duyệt này chưa bật đồ hoạ 3D (WebGL). Bạn hãy bật tăng tốc phần cứng hoặc mở bằng Chrome, Edge bản mới.'); throw e; }
-rd.toneMapping = THREE.NeutralToneMapping; rd.toneMappingExposure = 1.05; rd.setScissorTest(true); rd.setClearColor(0xd5d8da, 0);
+rd.toneMapping = THREE.NeutralToneMapping; rd.toneMappingExposure = 1.05; rd.setScissorTest(true); rd.setClearColor(0x000000, 0);
 let W = 0, H = 0;
 const doCo = () => { W = innerWidth; H = $('.man').clientHeight; rd.setPixelRatio(Math.min(devicePixelRatio, NHO ? 1.5 : 1.75)); rd.setSize(W, innerHeight, false); };
 addEventListener('resize', doCo); doCo();
@@ -80,7 +80,7 @@ const daCo = () => { const c = cauHinh(); return luu.some(l => Object.keys(c).ev
 const taDo = l => [l.mam || l.mauMam ? `mâm ${MAM[l.mam || 0]?.ten.toLowerCase()}${l.mauMam ? ' màu ' + MAU_MAM[l.mauMam]?.ten.toLowerCase() : ''}` : '', l.po ? `pô ${PO[l.po]?.ten.toLowerCase()}` : ''].filter(Boolean).map(t => ', ' + t).join('');
 function nutLuu() { $('#luu span').textContent = daCo() ? 'Đã lưu, mở garage' : 'Lưu vào garage'; }
 function veGara() { $('#dem').hidden = !luu.length; $('#dem').textContent = luu.length; $('#chep').hidden = !luu.length;
-  $('#ds-gara').innerHTML = luu.length ? luu.map((l, i) => { const x = theo[l.id], m = x.mau[l.mau]; return `<li><i style="--m:${m.hex}"></i><span><b>${x.ten}</b><small>${m.ten}${taDo(l)}</small></span><button type="button" data-x="${i}" aria-label="Xem lại ${x.ten} màu ${m.ten}">Xem</button><button type="button" data-i="${i}" aria-label="Bỏ ${x.ten} màu ${m.ten}">Bỏ</button></li>`; }).join('') : '<li class="trong">Chưa có xe nào. Vào phần Cấu hình, chọn xe rồi bấm “Lưu vào garage”.</li>'; }
+  $('#ds-gara').innerHTML = luu.length ? luu.map((l, i) => { const x = theo[l.id], m = x.mau[l.mau]; return `<li><i style="--m:${m.hex}"></i><span><b>${x.ten}</b><small>${m.ten}${taDo(l)}</small></span><button type="button" data-x="${i}" aria-label="Xem lại ${x.ten} màu ${m.ten}">Xem</button><button type="button" data-i="${i}" aria-label="Bỏ ${x.ten} màu ${m.ten}">Bỏ</button></li>`; }).join('') : '<li class="trong">Chưa có xe nào. Vào phần Xe 3D, chọn xe rồi bấm “Lưu vào garage”.</li>'; }
 $('#luu').onclick = () => { if (!daCo()) { luu.push(cauHinh()); ghi(); } gara.showModal(); };
 const gara = $('#gara'); $('#nut-gara').onclick = () => gara.showModal(); $('#dong').onclick = () => gara.close(); gara.onclick = e => { if (e.target == gara) gara.close(); };
 $('#ds-gara').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.x) { moLuu(luu[+b.dataset.x]); return; } luu.splice(+b.dataset.i, 1); ghi(); };
@@ -168,7 +168,7 @@ function veDiem() {
     ct.style.opacity = ve.yen ? 1 : 0;
   }
 }
-$('#ds-dv').onclick = e => { const b = e.target.closest('button'); if (!b) return; $('#cau-hinh').scrollIntoView(); if (ve.cheDo != b.dataset.thu) vao(b.dataset.thu); };
+$('#anh-xe').onclick = e => { const b = e.target.closest('button'); if (!b) return; $('#cau-hinh').scrollIntoView(); if (ve.cheDo != b.dataset.thu) vao(b.dataset.thu); };
 
 /* ---------- phụ tùng ---------- */
 const hangHoa = cuaHang({thuXe(id, s, mau) { // gắn thử sản phẩm lên xe 3D
@@ -181,10 +181,10 @@ if (location.hash.length > 1) document.getElementById(location.hash.slice(1))?.s
 /* ---------- vòng lặp ---------- */
 const vungXe = $('#cau-hinh');
 let truoc = performance.now(), tXem = 0, mucCu = '';
-xemXe('gtbs'); datSang('studio'); veGara();
+xemXe('gtbs'); datSang('dem'); veGara();
 function khungHinh(bay) {
   const dt = Math.min(.05, (bay - truoc) / 1000), t = bay / 1000; truoc = bay;
-  let giua = 'nha'; const r = vungXe.getBoundingClientRect(), cao = innerHeight; if (r.top < cao * .5) giua = 'cau-hinh';
+  let giua = 'nha'; const r = vungXe.getBoundingClientRect(), cao = innerHeight;
   // cuộn lướt qua thì chưa tải, dừng lại xem mới tải
   if (!bat) { tXem = r.bottom > cao * .3 && r.top < cao * (NHO ? .66 : .9) ? tXem + dt : 0; if (tXem > .3) { bat = true; nap(dangXem); } }
   if (r.bottom > 1 && r.top < cao - 1 && !document.body.classList.contains('dang-nap')) {
@@ -194,8 +194,9 @@ function khungHinh(bay) {
     ve.capNhat(t, dt, W, H, doc ? 0 : b.offsetWidth, doc ? b.offsetHeight : 0); veDiem();
     rd.setViewport(0, y, W, H); rd.setScissor(0, y0, W, y1 - y0); rd.render(ve.s, ve.cam);
   }
-  for (const k of ['cua-hang', 'dich-vu']) if ($('#' + k).getBoundingClientRect().top < innerHeight * .5) giua = k;
-  if (giua != mucCu) { mucCu = document.body.dataset.muc = giua; $$('nav a').forEach(n => { const d = n.dataset.muc == giua; n.classList.toggle('dang', d); d ? n.setAttribute('aria-current', 'true') : n.removeAttribute('aria-current'); }); }
+  for (const k of ['dich-vu', 'cua-hang', 'cau-hinh']) // đúng thứ tự trên trang
+    if ($('#' + k).getBoundingClientRect().top < innerHeight * .5) giua = k;
+  if (giua != mucCu) { mucCu = document.body.dataset.muc = giua; $$('nav [data-muc]').forEach(n => { const d = n.dataset.muc == giua; n.classList.toggle('dang', d); d ? n.setAttribute('aria-current', 'true') : n.removeAttribute('aria-current'); }); }
 }
 rd.setAnimationLoop(khungHinh);
 window.apVe = ve;

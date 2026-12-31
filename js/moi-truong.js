@@ -4,7 +4,7 @@ export function moiTruong(renderer, kieu = 'studio') {
   const K = {
     studio: {nen: 0x9a9da1, san: 0x55585c, den: 0xffffff, m: 7},
     hoangHon: {nen: 0x8a6a58, san: 0x3b2c28, den: 0xffc48a, m: 6},
-    dem: {nen: 0x14181f, san: 0x07090c, den: 0xbfd4ff, m: 6},
+    dem: {nen: 0x68686c, san: 0x2a2a2c, den: 0xfffaf2, m: 6},
   }[kieu];
   const s = new THREE.Scene();
   const hop = new THREE.Mesh(new THREE.BoxGeometry(24, 10, 24),
